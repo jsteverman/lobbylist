@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Client — LobbyList{% endblock %}
+{% block content %}
+{% if rows %}
+<h2>{{ rows[0].client_name }}</h2>
+<p class="meta">{{ rows[0].client_description or 'no description' }} · {{ rows[0].client_state or '?' }}</p>
+<h2>Lobbying activities ({{ rows | length }})</h2>
+{% for r in rows %}<div class="card"><a href="/activity/{{ r.activity_id }}">{{ r.issue_display }}</a>
+  <span class="meta">by {{ r.registrant_name }}</span>
+  <blockquote>{{ r.description[:240] }}</blockquote></div>{% endfor %}
+{% else %}<p>Unknown client.</p>{% endif %}
+{% endblock %}

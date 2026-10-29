@@ -1,0 +1,31 @@
+[project]
+name = "lobbylist"
+version = "0.1.0"
+description = "Linking lobbying disclosures to the Federal Register — a rebuild of a 2009 IR class project"
+readme = "README.md"
+authors = [
+    { name = "Joshua Steverman", email = "josh@steverman.org" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.162.0",
+    "httpx>=0.28.1",
+    "jinja2>=3.1.6",
+    "numpy>=2.5.4",
+    "scipy>=1.18.1",
+    "sentence-transformers>=6.2.0",
+    "uvicorn>=0.54.0",
+]
+
+[project.scripts]
+lobbylist = "lobbylist:main"
+
+[build-system]
+requires = ["uv_build>=0.11.18,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-httpx>=0.36.2",
+]

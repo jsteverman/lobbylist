@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Activity — LobbyList{% endblock %}
+{% block content %}
+<h2>Lobbying activity · {{ a.issue_display }}</h2>
+<p class="meta">{{ a.registrant_name }} for <a href="/client/{{ a.client_id }}">{{ a.client_name }}</a>
+ ({{ a.client_description or 'no description' }}; {{ a.client_state or '?' }}) ·
+ {{ a.filing_type_display }}, {{ a.filing_year }} {{ a.filing_period }}</p>
+<blockquote>{{ a.description }}</blockquote>
+
+{% if lobbyists %}<h2>Lobbyists on this activity</h2>
+{% for l in lobbyists %}<div class="card"><a href="/lobbyist/{{ l.lobbyist_id }}">{{ l.first_name }} {{ l.last_name }}</a>
+  {% if l.covered_position %}<span class="meta">formerly: {{ l.covered_position }}</span>{% endif %}</div>{% endfor %}{% endif %}
+
+{% if cited_docs %}<h2>Cited rulemakings <span class="tag">cited</span></h2>
+{% for d in cited_docs %}<div class="card cited"><a href="/document/{{ d.document_number }}">{{ d.title }}</a>
+  <span class="meta">{{ d.type }}, {{ d.publication_date }} · {{ d.method }}</span></div>{% endfor %}{% endif %}
+
+{% if cited_granules %}<h2>Floor activity on cited bills <span class="tag">cited</span></h2>
+{% for g in cited_granules %}<div class="card cited"><a href="/granule/{{ g.granule_id }}">{{ g.title }}</a>
+  <span class="meta">{{ g.granule_class }}, {{ g.granule_date }} · {{ g.method }}</span></div>{% endfor %}{% endif %}
+
+{% if suggested_docs %}<h2>Possibly related rulemakings <span class="tag">suggested</span></h2>
+{% for d in suggested_docs %}<div class="card suggested"><a href="/document/{{ d.document_number }}">{{ d.title }}</a>
+  <span class="meta">{{ d.type }}, {{ d.publication_date }} · score {{ "%.1f"|format(d.score) }}</span></div>{% endfor %}{% endif %}
+
+{% if suggested_granules %}<h2>Possibly related floor activity <span class="tag">suggested</span></h2>
+{% for g in suggested_granules %}<div class="card suggested"><a href="/granule/{{ g.granule_id }}">{{ g.title }}</a>
+  <span class="meta">{{ g.granule_class }}, {{ g.granule_date }} · score {{ "%.1f"|format(g.score) }}</span></div>{% endfor %}{% endif %}
+{% endblock %}

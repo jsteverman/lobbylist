@@ -1,0 +1,281 @@
+{
+  "count": 4,
+  "next": "https://lda.gov/api/v1/filings/?filing_period=first_quarter&filing_year=2024&page=2",
+  "previous": null,
+  "results": [
+    {
+      "url": "https://lda.gov/api/v1/filings/7866327b-c892-4430-b9f0-1f0f679c58c6/",
+      "filing_uuid": "7866327b-c892-4430-b9f0-1f0f679c58c6",
+      "filing_type": "RR",
+      "filing_type_display": "Registration",
+      "filing_year": 2024,
+      "filing_period": "first_quarter",
+      "filing_period_display": "1st Quarter (Jan 1 - Mar 31)",
+      "filing_document_url": "https://lda.gov/filings/public/filing/7866327b-c892-4430-b9f0-1f0f679c58c6/print/",
+      "filing_document_content_type": "text/html",
+      "income": null,
+      "expenses": null,
+      "expenses_method": null,
+      "expenses_method_display": null,
+      "posted_by_name": "Amy R. Williams",
+      "dt_posted": "2024-01-02T10:13:41-05:00",
+      "termination_date": null,
+      "registrant_country": "United States of America",
+      "registrant_ppb_country": null,
+      "registrant_address_1": "1150 CONNECTICUT AVE, NW",
+      "registrant_address_2": "SUITE 730",
+      "registrant_different_address": null,
+      "registrant_city": "WASHINGTON",
+      "registrant_state": "DC",
+      "registrant_zip": "20036",
+      "registrant": {
+        "id": 35707,
+        "url": "https://lda.gov/api/v1/registrants/35707/",
+        "house_registrant_id": 32416,
+        "name": "SMITH GARSON",
+        "description": "Government affairs",
+        "address_1": "750 First Street NE",
+        "address_2": "SUITE 1130",
+        "address_3": null,
+        "address_4": null,
+        "city": "WASHINGTON",
+        "state": "DC",
+        "state_display": "District of Columbia",
+        "zip": "20002",
+        "country": "US",
+        "country_display": "United States of America",
+        "ppb_country": "US",
+        "ppb_country_display": "United States of America",
+        "contact_name": "AMY R. WILLIAMS",
+        "contact_telephone": "+1 202-835-0740",
+        "dt_updated": "2026-07-18T20:19:36.811212-04:00"
+      },
+      "client": {
+        "id": 58116,
+        "url": "https://lda.gov/api/v1/clients/58116/",
+        "client_id": 58116,
+        "name": "E-COM 9-1-1 DISPATCH CENTER",
+        "general_description": "Emergency services dispatch center",
+        "client_government_entity": null,
+        "client_self_select": false,
+        "state": "IL",
+        "state_display": "Illinois",
+        "country": "US",
+        "country_display": "United States of America",
+        "ppb_state": "IL",
+        "ppb_state_display": "Illinois",
+        "ppb_country": "US",
+        "ppb_country_display": "United States of America",
+        "effective_date": "2024-01-01"
+      },
+      "lobbying_activities": [
+        {
+          "general_issue_code": "BUD",
+          "general_issue_code_display": "Budget/Appropriations",
+          "description": "Federal funding opportunities related to emergency and disaster preparedness.",
+          "foreign_entity_issues": null,
+          "lobbyists": [
+            {
+              "lobbyist": {
+                "id": 38841,
+                "prefix": null,
+                "prefix_display": null,
+                "first_name": "BRETT",
+                "nickname": null,
+                "middle_name": null,
+                "last_name": "GARSON",
+                "suffix": null,
+                "suffix_display": null
+              },
+              "covered_position": null,
+              "new": true
+            },
+            {
+              "lobbyist": {
+                "id": 72956,
+                "prefix": null,
+                "prefix_display": null,
+                "first_name": "KRISTIAN",
+                "nickname": null,
+                "middle_name": null,
+                "last_name": "CHIN",
+                "suffix": null,
+                "suffix_display": null
+              },
+              "covered_position": "Scheduler/special assistant, Rep. Raul Ruiz; Staff Assistant, Legislative Correspondent, Legislative Assistant, Rep. Zoe Lofgren",
+              "new": true
+            },
+            {
+              "lobbyist": {
+                "id": 148710,
+                "prefix": null,
+                "prefix_display": null,
+                "first_name": "KIERSTIN",
+                "nickname": null,
+                "middle_name": null,
+                "last_name": "STRADFORD-PATTERSON",
+                "suffix": null,
+                "suffix_display": null
+              },
+              "covered_position": "Legislative Correspondent and Systems Administrator, Congressman Elijah E. Cummings Legislative Assistant and Systems Administrator, Congressman Kweisi Mfume",
+              "new": true
+            }
+          ],
+          "government_entities": []
+        },
+        {
+          "general_issue_code": "DIS",
+          "general_issue_code_display": "Disaster Planning/Emergencies",
+          "description": "Federal funding opportunities related to emergency and disaster preparedness.",
+          "foreign_entity_issues": null,
+          "lobbyists": [
+            {
+              "lobbyist": {
+                "id": 38841,
+                "prefix": null,
+                "prefix_display": null,
+                "first_name": "BRETT",
+                "nickname": null,
+                "middle_name": null,
+                "last_name": "GARSON",
+                "suffix": null,
+                "suffix_display": null
+              },
+              "covered_position": null,
+              "new": true
+            },
+            {
+              "lobbyist": {
+                "id": 72956,
+                "prefix": null,
+                "prefix_display": null,
+                "first_name": "KRISTIAN",
+                "nickname": null,
+                "middle_name": null,
+                "last_name": "CHIN",
+                "suffix": null,
+                "suffix_display": null
+              },
+              "covered_position": "Scheduler/special assistant, Rep. Raul Ruiz; Staff Assistant, Legislative Correspondent, Legislative Assistant, Rep. Zoe Lofgren",
+              "new": true
+            },
+            {
+              "lobbyist": {
+                "id": 148710,
+                "prefix": null,
+                "prefix_display": null,
+                "first_name": "KIERSTIN",
+                "nickname": null,
+                "middle_name": null,
+                "last_name": "STRADFORD-PATTERSON",
+                "suffix": null,
+                "suffix_display": null
+              },
+              "covered_position": "Legislative Correspondent and Systems Administrator, Congressman Elijah E. Cummings Legislative Assistant and Systems Administrator, Congressman Kweisi Mfume",
+              "new": true
+            }
+          ],
+          "government_entities": []
+        }
+      ],
+      "conviction_disclosures": [],
+      "foreign_entities": [],
+      "affiliated_organizations": []
+    },
+    {
+      "url": "https://lda.gov/api/v1/filings/295a9fd5-5775-4a38-b8d3-8897973ab6cd/",
+      "filing_uuid": "295a9fd5-5775-4a38-b8d3-8897973ab6cd",
+      "filing_type": "RR",
+      "filing_type_display": "Registration",
+      "filing_year": 2024,
+      "filing_period": "first_quarter",
+      "filing_period_display": "1st Quarter (Jan 1 - Mar 31)",
+      "filing_document_url": "https://lda.gov/filings/public/filing/295a9fd5-5775-4a38-b8d3-8897973ab6cd/print/",
+      "filing_document_content_type": "text/html",
+      "income": null,
+      "expenses": null,
+      "expenses_method": null,
+      "expenses_method_display": null,
+      "posted_by_name": "David Anderson",
+      "dt_posted": "2024-01-02T11:05:58-05:00",
+      "termination_date": null,
+      "registrant_country": "United States of America",
+      "registrant_ppb_country": null,
+      "registrant_address_1": "601 13th St., NW",
+      "registrant_address_2": "Suite 580 South",
+      "registrant_different_address": null,
+      "registrant_city": "Washington",
+      "registrant_state": "DC",
+      "registrant_zip": "20005",
+      "registrant": {
+        "id": 321555,
+        "url": "https://lda.gov/api/v1/registrants/321555/",
+        "house_registrant_id": 39589,
+        "name": "NATURAL RESOURCE RESULTS LLC",
+        "description": "consulting",
+        "address_1": "601 13th St., NW",
+        "address_2": "Suite 580 South",
+        "address_3": null,
+        "address_4": null,
+        "city": "Washington",
+        "state": "DC",
+        "state_display": "District of Columbia",
+        "zip": "20005",
+        "country": "US",
+        "country_display": "United States of America",
+        "ppb_country": "US",
+        "ppb_country_display": "United States of America",
+        "contact_name": "SARA TUCKER",
+        "contact_telephone": "+1 202-295-7595",
+        "dt_updated": "2026-07-29T09:43:26.111112-04:00"
+      },
+      "client": {
+        "id": 58117,
+        "url": "https://lda.gov/api/v1/clients/58117/",
+        "client_id": 58117,
+        "name": "CHESAPEAKE CONSERVANCY",
+        "general_description": "Non profit conservation",
+        "client_government_entity": null,
+        "client_self_select": false,
+        "state": "MD",
+        "state_display": "Maryland",
+        "country": "US",
+        "country_display": "United States of America",
+        "ppb_state": "MD",
+        "ppb_state_display": "Maryland",
+        "ppb_country": "US",
+        "ppb_country_display": "United States of America",
+        "effective_date": "2024-01-02"
+      },
+      "lobbying_activities": [
+        {
+          "general_issue_code": "NAT",
+          "general_issue_code_display": "Natural Resources",
+          "description": "Support enactment of HR 5045, S.2620",
+          "foreign_entity_issues": null,
+          "lobbyists": [
+            {
+              "lobbyist": {
+                "id": 32132,
+                "prefix": null,
+                "prefix_display": null,
+                "first_name": "DAVID",
+                "nickname": null,
+                "middle_name": null,
+                "last_name": "ANDERSON",
+                "suffix": null,
+                "suffix_display": null
+              },
+              "covered_position": "CEQ AD; Commerce Dept Sr Adv; OMB PAD",
+              "new": true
+            }
+          ],
+          "government_entities": []
+        }
+      ],
+      "conviction_disclosures": [],
+      "foreign_entities": [],
+      "affiliated_organizations": []
+    }
+  ]
+}

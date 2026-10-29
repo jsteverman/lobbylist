@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ g.title }} — LobbyList{% endblock %}
+{% block content %}
+<h2>{{ g.title }}</h2>
+<p class="meta">Congressional Record · {{ g.granule_class }} · {{ g.granule_date }} · {{ g.citation }} ·
+ <a href="{{ g.html_url }}">govinfo.gov</a></p>
+
+{% if cited %}<h2>Lobbying on bills in this record <span class="tag">cited</span></h2>
+{% for r in cited %}<div class="card cited"><a href="/activity/{{ r.activity_id }}">{{ r.issue_display }}</a>
+  <span class="meta">{{ r.registrant_name }} for <a href="/client/{{ r.client_id }}">{{ r.client_name }}</a> · {{ r.method }}</span>
+  <blockquote>{{ r.description[:240] }}</blockquote></div>{% endfor %}{% endif %}
+
+{% if suggested %}<h2>Lobbying possibly related <span class="tag">suggested</span></h2>
+{% for r in suggested %}<div class="card suggested"><a href="/activity/{{ r.activity_id }}">{{ r.issue_display }}</a>
+  <span class="meta">{{ r.registrant_name }} for <a href="/client/{{ r.client_id }}">{{ r.client_name }}</a> · score {{ "%.1f"|format(r.score) }}</span>
+  <blockquote>{{ r.description[:240] }}</blockquote></div>{% endfor %}{% endif %}
+
+{% if not cited and not suggested %}<p>No linked lobbying found.</p>{% endif %}
+{% endblock %}

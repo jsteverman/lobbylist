@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ d.title }} — LobbyList{% endblock %}
+{% block content %}
+<h2>{{ d.title }}</h2>
+<p class="meta">{{ d.type }} · {{ d.publication_date }} · {{ agencies | join(', ') }} ·
+ <a href="{{ d.html_url }}">federalregister.gov</a></p>
+{% if d.abstract %}<blockquote>{{ d.abstract }}</blockquote>{% endif %}
+
+{% if cited %}<h2>Lobbying that cites this rulemaking <span class="tag">cited</span></h2>
+{% for r in cited %}<div class="card cited"><a href="/activity/{{ r.activity_id }}">{{ r.issue_display }}</a>
+  <span class="meta">{{ r.registrant_name }} for <a href="/client/{{ r.client_id }}">{{ r.client_name }}</a> · {{ r.method }}</span>
+  <blockquote>{{ r.description[:240] }}</blockquote></div>{% endfor %}{% endif %}
+
+{% if suggested %}<h2>Lobbying possibly about this rulemaking <span class="tag">suggested</span></h2>
+{% for r in suggested %}<div class="card suggested"><a href="/activity/{{ r.activity_id }}">{{ r.issue_display }}</a>
+  <span class="meta">{{ r.registrant_name }} for <a href="/client/{{ r.client_id }}">{{ r.client_name }}</a> · score {{ "%.1f"|format(r.score) }}</span>
+  <blockquote>{{ r.description[:240] }}</blockquote></div>{% endfor %}{% endif %}
+
+{% if not cited and not suggested %}<p>No linked lobbying found.</p>{% endif %}
+{% endblock %}

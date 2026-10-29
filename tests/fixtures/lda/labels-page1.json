@@ -1,0 +1,121 @@
+{
+  "filings": [
+    {
+      "filing_uuid": "7866327b-c892-4430-b9f0-1f0f679c58c6",
+      "filing_type": "RR",
+      "filing_type_display": "Registration",
+      "filing_year": 2024,
+      "filing_period": "first_quarter",
+      "dt_posted": "2024-01-02T10:13:41-05:00",
+      "income": null,
+      "expenses": null,
+      "registrant_id": 35707,
+      "registrant_name": "SMITH GARSON",
+      "client_id": 58116,
+      "client_name": "E-COM 9-1-1 DISPATCH CENTER",
+      "client_description": "Emergency services dispatch center",
+      "client_state": "IL"
+    },
+    {
+      "filing_uuid": "295a9fd5-5775-4a38-b8d3-8897973ab6cd",
+      "filing_type": "RR",
+      "filing_type_display": "Registration",
+      "filing_year": 2024,
+      "filing_period": "first_quarter",
+      "dt_posted": "2024-01-02T11:05:58-05:00",
+      "income": null,
+      "expenses": null,
+      "registrant_id": 321555,
+      "registrant_name": "NATURAL RESOURCE RESULTS LLC",
+      "client_id": 58117,
+      "client_name": "CHESAPEAKE CONSERVANCY",
+      "client_description": "Non profit conservation",
+      "client_state": "MD"
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "7866327b-c892-4430-b9f0-1f0f679c58c6:0",
+      "filing_uuid": "7866327b-c892-4430-b9f0-1f0f679c58c6",
+      "ordinal": 0,
+      "issue_code": "BUD",
+      "issue_display": "Budget/Appropriations",
+      "description": "Federal funding opportunities related to emergency and disaster preparedness."
+    },
+    {
+      "activity_id": "7866327b-c892-4430-b9f0-1f0f679c58c6:1",
+      "filing_uuid": "7866327b-c892-4430-b9f0-1f0f679c58c6",
+      "ordinal": 1,
+      "issue_code": "DIS",
+      "issue_display": "Disaster Planning/Emergencies",
+      "description": "Federal funding opportunities related to emergency and disaster preparedness."
+    },
+    {
+      "activity_id": "295a9fd5-5775-4a38-b8d3-8897973ab6cd:0",
+      "filing_uuid": "295a9fd5-5775-4a38-b8d3-8897973ab6cd",
+      "ordinal": 0,
+      "issue_code": "NAT",
+      "issue_display": "Natural Resources",
+      "description": "Support enactment of HR 5045, S.2620"
+    }
+  ],
+  "activity_lobbyists": [
+    {
+      "activity_id": "7866327b-c892-4430-b9f0-1f0f679c58c6:0",
+      "lobbyist_id": 38841,
+      "first_name": "BRETT",
+      "last_name": "GARSON",
+      "covered_position": null,
+      "is_new": true
+    },
+    {
+      "activity_id": "7866327b-c892-4430-b9f0-1f0f679c58c6:0",
+      "lobbyist_id": 72956,
+      "first_name": "KRISTIAN",
+      "last_name": "CHIN",
+      "covered_position": "Scheduler/special assistant, Rep. Raul Ruiz; Staff Assistant, Legislative Correspondent, Legislative Assistant, Rep. Zoe Lofgren",
+      "is_new": true
+    },
+    {
+      "activity_id": "7866327b-c892-4430-b9f0-1f0f679c58c6:0",
+      "lobbyist_id": 148710,
+      "first_name": "KIERSTIN",
+      "last_name": "STRADFORD-PATTERSON",
+      "covered_position": "Legislative Correspondent and Systems Administrator, Congressman Elijah E. Cummings Legislative Assistant and Systems Administrator, Congressman Kweisi Mfume",
+      "is_new": true
+    },
+    {
+      "activity_id": "7866327b-c892-4430-b9f0-1f0f679c58c6:1",
+      "lobbyist_id": 38841,
+      "first_name": "BRETT",
+      "last_name": "GARSON",
+      "covered_position": null,
+      "is_new": true
+    },
+    {
+      "activity_id": "7866327b-c892-4430-b9f0-1f0f679c58c6:1",
+      "lobbyist_id": 72956,
+      "first_name": "KRISTIAN",
+      "last_name": "CHIN",
+      "covered_position": "Scheduler/special assistant, Rep. Raul Ruiz; Staff Assistant, Legislative Correspondent, Legislative Assistant, Rep. Zoe Lofgren",
+      "is_new": true
+    },
+    {
+      "activity_id": "7866327b-c892-4430-b9f0-1f0f679c58c6:1",
+      "lobbyist_id": 148710,
+      "first_name": "KIERSTIN",
+      "last_name": "STRADFORD-PATTERSON",
+      "covered_position": "Legislative Correspondent and Systems Administrator, Congressman Elijah E. Cummings Legislative Assistant and Systems Administrator, Congressman Kweisi Mfume",
+      "is_new": true
+    },
+    {
+      "activity_id": "295a9fd5-5775-4a38-b8d3-8897973ab6cd:0",
+      "lobbyist_id": 32132,
+      "first_name": "DAVID",
+      "last_name": "ANDERSON",
+      "covered_position": "CEQ AD; Commerce Dept Sr Adv; OMB PAD",
+      "is_new": true
+    }
+  ],
+  "activity_entities": []
+}

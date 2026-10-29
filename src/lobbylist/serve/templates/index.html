@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<p>A rebuild of a 2009 information-retrieval class project: who lobbies, for whom,
+on what — and which Federal Register rulemakings and Congressional Record debates
+their disclosures point to. <span class="tag">cited</span> links are explicit
+citations (facts); <span class="tag">suggested</span> links are ranked leads.</p>
+<h2>Corpus</h2>
+<ul>
+{% for label, n in stats.items() %}<li>{{ "{:,}".format(n) }} {{ label }}</li>{% endfor %}
+</ul>
+{% endblock %}

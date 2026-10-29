@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}LobbyList{% endblock %}</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  header { border-bottom: 3px double #888; margin-bottom: 1.5rem; padding-bottom: .5rem; }
+  header a { text-decoration: none; color: #222; }
+  h1 { font-size: 1.6rem; margin: 0; } h2 { font-size: 1.15rem; margin-top: 1.8rem; border-bottom: 1px solid #ddd; }
+  form.search input[type=text] { width: 24rem; font-size: 1rem; padding: .3rem; }
+  .meta { color: #666; font-size: .9rem; }
+  .card { margin: .8rem 0; padding: .5rem .8rem; border-left: 3px solid #ccc; }
+  .cited { border-left-color: #2a6; } .suggested { border-left-color: #c93; }
+  .tag { font-size: .75rem; background: #eee; padding: .1rem .4rem; border-radius: .3rem; }
+  blockquote { margin: .4rem 0; color: #333; }
+  a { color: #246; }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/">LobbyList</a> <span class="meta">disclosures ↔ the Federal Register ↔ the Congressional Record · 2024 Q1</span></h1>
+  <form class="search" action="/search" method="get"><input type="text" name="q" value="{{ q or '' }}" placeholder="search lobbyists, clients, issues, rules, debates"> <button>Search</button></form>
+</header>
+{% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,617 @@
+<mods xmlns="http://www.loc.gov/mods/v3" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1c88b85ac">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>Congress</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>CREC</collectionCode>
+         <category>Proceedings of Congress and General Congressional Publications</category>
+         <waisDatabaseName>2024_record</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2024-07-02</dateIngested>
+    </extension>
+    <titleInfo>
+         <title>Congressional Record</title>
+         <partNumber>Vol. 170, no. 5</partNumber>
+    </titleInfo>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/CREC-2024-01-10</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/CREC-2024-01-10/pdf/CREC-2024-01-10.pdf</url>
+    </location>
+    <part type="issue">
+         <extent unit="pages">
+              <start>H19</start>
+              <end>H54</end>
+        </extent>
+         <extent unit="pages">
+              <start>S51</start>
+              <end>S77</end>
+        </extent>
+         <extent unit="pages">
+              <start>E13</start>
+              <end>E23</end>
+        </extent>
+         <extent unit="pages">
+              <start>D21</start>
+              <end>D26</end>
+        </extent>
+    </part>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-01-10</dateIssued>
+         <issuance>continuing</issuance>
+         <frequency authority="marcfrequency">daily</frequency>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>80 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">X 1.1/A:</classification>
+    <classification authority="sudocs">X/A.</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/CREC-2024-01-10</identifier>
+    <identifier type="local">P0b002ee1c88b85ac</identifier>
+    <identifier type="stock number">752-002-00000-2</identifier>
+    <identifier type="ILS system id">000568013</identifier>
+    <identifier type="former package identifier">CR10JA24</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-07-02</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-10-07</recordChangeDate>
+         <recordIdentifier source="DGPO">CREC-2024-01-10</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>CREC</docClass>
+         <accessId>CREC-2024-01-10</accessId>
+         <volume>170</volume>
+         <issue>5</issue>
+         <congress>118</congress>
+         <session>2</session>
+         <bookCount>1</bookCount>
+    </extension>
+    <relatedItem type="constituent" ID="id-CREC-2024-01-10-pt1-PgD21" xlink:href="https://www.govinfo.gov/metadata/granule/CREC-2024-01-10/CREC-2024-01-10-pt1-PgD21/mods.xml">
+         <titleInfo>
+              <title>Daily Digest/Highlights + Senate</title>
+              <partName>Daily Digest</partName>
+        </titleInfo>
+         <relatedItem type="otherFormat" xlink:href="https://www.govinfo.gov/content/pkg/CREC-2024-01-10/html/CREC-2024-01-10-pt1-PgD21.htm">
+              <identifier type="FDsys Unique ID">D09002ee1d87b25ff</identifier>
+        </relatedItem>
+         <relatedItem type="otherFormat" xlink:href="https://www.govinfo.gov/content/pkg/CREC-2024-01-10/pdf/CREC-2024-01-10-pt1-PgD21.pdf">
+              <identifier type="FDsys Unique ID">D09002ee1d87b26e3</identifier>
+        </relatedItem>
+         <identifier type="congressional record citation">170 Cong. Rec. D21</identifier>
+         <identifier type="uri">https://www.govinfo.gov/app/details/CREC-2024-01-10/CREC-2024-01-10-pt1-PgD21</identifier>
+         <identifier type="former granule identifier">CR10JA24-3</identifier>
+         <location>
+              <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/CREC-2024-01-10/CREC-2024-01-10-pt1-PgD21</url>
+              <url access="raw object" displayLabel="PDF rendition">https://www.govinfo.gov/content/pkg/CREC-2024-01-10/pdf/CREC-2024-01-10-pt1-PgD21.pdf</url>
+              <url access="raw object" displayLabel="HTML rendition">https://www.govinfo.gov/content/pkg/CREC-2024-01-10/html/CREC-2024-01-10-pt1-PgD21.htm</url>
+        </location>
+         <physicalDescription>
+              <extent>2 p.</extent>
+        </physicalDescription>
+         <part type="article">
+              <extent unit="pages">
+                   <start>D21</start>
+                   <end>D22</end>
+            </extent>
+        </part>
+         <identifier type="preferred citation">170 Cong. Rec. D21</identifier>
+         <extension>
+              <searchTitle>Daily Digest/Highlights + Senate; Congressional Record Vol. 170, No. 5</searchTitle>
+              <granuleClass>DAILYDIGEST</granuleClass>
+              <accessId>CREC-2024-01-10-pt1-PgD21</accessId>
+              <subGranuleClass>DDSCHAMBER</subGranuleClass>
+              <pagePrefix>D</pagePrefix>
+              <bookNumber>1</bookNumber>
+              <chamber>SENATE</chamber>
+              <granuleDate>2024-01-10</granuleDate>
+              <bill congress="118" context="OTHER" number="32" type="SJRES" />
+              <bill congress="118" context="OTHER" number="518" type="SRES" />
+              <bill congress="118" context="OTHER" number="3565" type="S" />
+              <bill congress="118" context="OTHER" number="3576" type="S" />
+              <USCode title="5">
+                                        
+                   <chapter number="8" />
+                                    
+            </USCode>
+        </extension>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States Senate Joint Resolution 32 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">S.J. Res. 32</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>OTHER</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States Senate Resolution 518 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">S. Res. 518</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>OTHER</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States Senate Bill 3565 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">S. 3565</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>OTHER</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States Senate Bill 3576 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">S. 3576</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>OTHER</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States Code</title>
+                   <partNumber>Title 5 Chapter 8</partNumber>
+            </titleInfo>
+              <identifier type="USC citation">5 U.S.C. Chapter 8</identifier>
+        </relatedItem>
+    </relatedItem>
+    <relatedItem type="constituent" ID="id-CREC-2024-01-10-pt1-PgH20" xlink:href="https://www.govinfo.gov/metadata/granule/CREC-2024-01-10/CREC-2024-01-10-pt1-PgH20/mods.xml">
+         <titleInfo>
+              <title>HONORING JOSE DE SOSA</title>
+              <partName>House</partName>
+        </titleInfo>
+         <relatedItem type="otherFormat" xlink:href="https://www.govinfo.gov/content/pkg/CREC-2024-01-10/html/CREC-2024-01-10-pt1-PgH20.htm">
+              <identifier type="FDsys Unique ID">D09002ee1d87b266e</identifier>
+        </relatedItem>
+         <relatedItem type="otherFormat" xlink:href="https://www.govinfo.gov/content/pkg/CREC-2024-01-10/pdf/CREC-2024-01-10-pt1-PgH20.pdf">
+              <identifier type="FDsys Unique ID">D09002ee1d87b2729</identifier>
+        </relatedItem>
+         <identifier type="congressional record citation">170 Cong. Rec. H20</identifier>
+         <identifier type="uri">https://www.govinfo.gov/app/details/CREC-2024-01-10/CREC-2024-01-10-pt1-PgH20</identifier>
+         <identifier type="former granule identifier">CR10JA24-73</identifier>
+         <location>
+              <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/CREC-2024-01-10/CREC-2024-01-10-pt1-PgH20</url>
+              <url access="raw object" displayLabel="PDF rendition">https://www.govinfo.gov/content/pkg/CREC-2024-01-10/pdf/CREC-2024-01-10-pt1-PgH20.pdf</url>
+              <url access="raw object" displayLabel="HTML rendition">https://www.govinfo.gov/content/pkg/CREC-2024-01-10/html/CREC-2024-01-10-pt1-PgH20.htm</url>
+        </location>
+         <physicalDescription>
+              <extent>1 p.</extent>
+        </physicalDescription>
+         <part type="article">
+              <extent unit="pages">
+                   <start>H20</start>
+                   <end>H20</end>
+            </extent>
+        </part>
+         <name type="personal">
+              <namePart>Tony Cardenas</namePart>
+              <affiliation>United States House of Representatives</affiliation>
+              <role>
+                   <roleTerm type="text">speaking</roleTerm>
+            </role>
+              <description>United States Congress Member</description>
+        </name>
+         <identifier type="preferred citation">170 Cong. Rec. H20</identifier>
+         <extension>
+              <searchTitle>HONORING JOSE DE SOSA; Congressional Record Vol. 170, No. 5</searchTitle>
+              <granuleClass>HOUSE</granuleClass>
+              <accessId>CREC-2024-01-10-pt1-PgH20</accessId>
+              <subGranuleClass>HONORING</subGranuleClass>
+              <pagePrefix>H</pagePrefix>
+              <bookNumber>1</bookNumber>
+              <chamber>HOUSE</chamber>
+              <granuleDate>2024-01-10</granuleDate>
+              <time from="10:00:00" to="10:00:00" />
+              <congMember bioGuideId="C001097" chamber="H" congress="118" party="D" role="SPEAKING" state="CA">
+                                        
+                   <name type="parsed">Mr. CARDENAS</name>
+                                        
+                   <name type="authority-fnf">Tony Cardenas</name>
+                                        
+                   <name type="authority-lnf">Cardenas, Tony</name>
+                                    
+            </congMember>
+        </extension>
+    </relatedItem>
+    <relatedItem type="constituent" ID="id-CREC-2024-01-10-pt1-PgH25-3" xlink:href="https://www.govinfo.gov/metadata/granule/CREC-2024-01-10/CREC-2024-01-10-pt1-PgH25-3/mods.xml">
+         <titleInfo>
+              <title>PROVIDING FOR CONSIDERATION OF H.R. 788, STOP SETTLEMENT SLUSH FUNDS ACT OF 2023; PROVIDING FOR CONSIDERATION OF H.J. RES. 98, PROVIDING FOR CONGRESSIONAL DISAPPROVAL UNDER THE RULE SUBMITTED BY...</title>
+              <partName>House</partName>
+        </titleInfo>
+         <relatedItem type="otherFormat" xlink:href="https://www.govinfo.gov/content/pkg/CREC-2024-01-10/html/CREC-2024-01-10-pt1-PgH25-3.htm">
+              <identifier type="FDsys Unique ID">D09002ee1d87b2680</identifier>
+        </relatedItem>
+         <relatedItem type="otherFormat" xlink:href="https://www.govinfo.gov/content/pkg/CREC-2024-01-10/pdf/CREC-2024-01-10-pt1-PgH25-3.pdf">
+              <identifier type="FDsys Unique ID">D09002ee1d87b273b</identifier>
+        </relatedItem>
+         <identifier type="congressional record citation">170 Cong. Rec. H25</identifier>
+         <identifier type="uri">https://www.govinfo.gov/app/details/CREC-2024-01-10/CREC-2024-01-10-pt1-PgH25-3</identifier>
+         <identifier type="former granule identifier">CR10JA24-91</identifier>
+         <location>
+              <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/CREC-2024-01-10/CREC-2024-01-10-pt1-PgH25-3</url>
+              <url access="raw object" displayLabel="PDF rendition">https://www.govinfo.gov/content/pkg/CREC-2024-01-10/pdf/CREC-2024-01-10-pt1-PgH25-3.pdf</url>
+              <url access="raw object" displayLabel="HTML rendition">https://www.govinfo.gov/content/pkg/CREC-2024-01-10/html/CREC-2024-01-10-pt1-PgH25-3.htm</url>
+        </location>
+         <physicalDescription>
+              <extent>5 p.</extent>
+        </physicalDescription>
+         <part type="article">
+              <extent unit="pages">
+                   <start>H25</start>
+                   <end>H29</end>
+            </extent>
+        </part>
+         <name type="personal">
+              <namePart>Erin Houchin</namePart>
+              <affiliation>United States House of Representatives</affiliation>
+              <role>
+                   <roleTerm type="text">speaking</roleTerm>
+            </role>
+              <description>United States Congress Member</description>
+        </name>
+         <name type="personal">
+              <namePart>James P. McGovern</namePart>
+              <affiliation>United States House of Representatives</affiliation>
+              <role>
+                   <roleTerm type="text">speaking</roleTerm>
+            </role>
+              <description>United States Congress Member</description>
+        </name>
+         <name type="personal">
+              <namePart>Susan Wild</namePart>
+              <affiliation>United States House of Representatives</affiliation>
+              <role>
+                   <roleTerm type="text">speaking</roleTerm>
+            </role>
+              <description>United States Congress Member</description>
+        </name>
+         <name type="personal">
+              <namePart>Teresa Leger Fernandez</namePart>
+              <affiliation>United States House of Representatives</affiliation>
+              <role>
+                   <roleTerm type="text">speaking</roleTerm>
+            </role>
+              <description>United States Congress Member</description>
+        </name>
+         <name type="corporate">
+              <namePart>United States</namePart>
+              <namePart>Congress</namePart>
+              <namePart>House of Representatives</namePart>
+              <namePart>Committee on Rules</namePart>
+              <role>
+                   <roleTerm authority="marcrelator" type="text">associated name</roleTerm>
+                   <roleTerm authority="marcrelator" type="code">asn</roleTerm>
+            </role>
+              <description>Government Organization</description>
+        </name>
+         <name type="corporate">
+              <namePart>United States</namePart>
+              <namePart>Congress</namePart>
+              <namePart>House of Representatives</namePart>
+              <namePart>Committee on the Judiciary</namePart>
+              <role>
+                   <roleTerm authority="marcrelator" type="text">associated name</roleTerm>
+                   <roleTerm authority="marcrelator" type="code">asn</roleTerm>
+            </role>
+              <description>Government Organization</description>
+        </name>
+         <name type="corporate">
+              <namePart>United States</namePart>
+              <namePart>Congress</namePart>
+              <namePart>House of Representatives</namePart>
+              <namePart>Committee on Education and the Workforce</namePart>
+              <role>
+                   <roleTerm authority="marcrelator" type="text">associated name</roleTerm>
+                   <roleTerm authority="marcrelator" type="code">asn</roleTerm>
+            </role>
+              <description>Government Organization</description>
+        </name>
+         <name type="corporate">
+              <namePart>United States</namePart>
+              <namePart>Congress</namePart>
+              <namePart>House of Representatives</namePart>
+              <namePart>Committee on Transportation and Infrastructure</namePart>
+              <role>
+                   <roleTerm authority="marcrelator" type="text">associated name</roleTerm>
+                   <roleTerm authority="marcrelator" type="code">asn</roleTerm>
+            </role>
+              <description>Government Organization</description>
+        </name>
+         <name type="corporate">
+              <namePart>United States</namePart>
+              <namePart>Congress</namePart>
+              <namePart>House of Representatives</namePart>
+              <namePart>Committee on Ways and Means</namePart>
+              <role>
+                   <roleTerm authority="marcrelator" type="text">associated name</roleTerm>
+                   <roleTerm authority="marcrelator" type="code">asn</roleTerm>
+            </role>
+              <description>Government Organization</description>
+        </name>
+         <identifier type="preferred citation">170 Cong. Rec. H25</identifier>
+         <extension>
+              <searchTitle>PROVIDING FOR CONSIDERATION OF H.R. 788, STOP SETTLEMENT SLUSH FUNDS ACT OF 2023; PROVIDING FOR CONSIDERATION OF H.J. RES. 98, PROVIDING FOR CONGRESSIONAL DISAPPROVAL UNDER THE RULE SUBMITTED BY...; Congressional Record Vol. 170, No. 5</searchTitle>
+              <associatedBills>H. Res. 947, 118th Congress
+        </associatedBills>
+              <granuleClass>HOUSE</granuleClass>
+              <accessId>CREC-2024-01-10-pt1-PgH25-3</accessId>
+              <subGranuleClass>ALLOTHER</subGranuleClass>
+              <pagePrefix>H</pagePrefix>
+              <bookNumber>1</bookNumber>
+              <chamber>HOUSE</chamber>
+              <granuleDate>2024-01-10</granuleDate>
+              <time from="12:00:00" to="12:30:00" />
+              <bill congress="118" context="TITLE" number="38" type="SJRES" />
+              <bill congress="118" context="OTHER" number="38" type="SJRES" />
+              <bill congress="118" context="TITLE" number="98" type="HJRES" />
+              <bill congress="118" context="OTHER" number="98" type="HJRES" />
+              <bill congress="118" context="OTHER" number="178" type="HRES" />
+              <bill congress="118" context="TITLE" number="788" type="HR" />
+              <bill congress="118" context="OTHER" number="788" type="HR" />
+              <bill congress="118" context="HEADERLINE" number="947" type="HRES" />
+              <bill congress="118" context="FIRSTPARAGRAPH" number="947" type="HRES" />
+              <bill congress="118" context="OTHER" number="947" type="HRES" />
+              <congCommittee authorityId="hsru00" chamber="H" congress="118" type="S">
+                                        
+                   <name type="authority-standard">Committee on Rules</name>
+                                        
+                   <name type="authority-short">Rules</name>
+                                    
+            </congCommittee>
+              <congCommittee authorityId="hsju00" chamber="H" congress="118" type="S">
+                                        
+                   <name type="authority-standard">Committee on the Judiciary</name>
+                                        
+                   <name type="authority-short">Judiciary</name>
+                                    
+            </congCommittee>
+              <congCommittee authorityId="hsed00" chamber="H" congress="118" type="S">
+                                        
+                   <name type="authority-standard">Committee on Education and the Workforce</name>
+                                        
+                   <name type="authority-short">Education and the Workforce</name>
+                                    
+            </congCommittee>
+              <congCommittee authorityId="hspw00" chamber="H" congress="118" type="S">
+                                        
+                   <name type="authority-standard">Committee on Transportation and Infrastructure</name>
+                                        
+                   <name type="authority-short">Transportation and Infrastructure</name>
+                                    
+            </congCommittee>
+              <congCommittee authorityId="hswm00" chamber="H" congress="118" type="S">
+                                        
+                   <name type="authority-standard">Committee on Ways and Means</name>
+                                        
+                   <name type="authority-short">Ways and Means</name>
+                                    
+            </congCommittee>
+              <congMember bioGuideId="H001093" chamber="H" congress="118" party="R" role="SPEAKING" state="IN">
+                                        
+                   <name type="parsed">Mrs. HOUCHIN</name>
+                                        
+                   <name type="authority-fnf">Erin Houchin</name>
+                                        
+                   <name type="authority-lnf">Houchin, Erin</name>
+                                    
+            </congMember>
+              <congMember bioGuideId="M000312" chamber="H" congress="118" party="D" role="SPEAKING" state="MA">
+                                        
+                   <name type="parsed">Mr. McGOVERN</name>
+                                        
+                   <name type="authority-fnf">James P. McGovern</name>
+                                        
+                   <name type="authority-lnf">McGovern, James P.</name>
+                                        
+                   <name type="authority-other">James McGovern</name>
+                                    
+            </congMember>
+              <congMember bioGuideId="W000826" chamber="H" congress="118" party="D" role="SPEAKING" state="PA">
+                                        
+                   <name type="parsed">Ms. WILD</name>
+                                        
+                   <name type="authority-fnf">Susan Wild</name>
+                                        
+                   <name type="authority-lnf">Wild, Susan</name>
+                                    
+            </congMember>
+              <congMember bioGuideId="L000273" chamber="H" congress="118" party="D" role="SPEAKING" state="NM">
+                                        
+                   <name type="parsed">Ms. LEGER FERNANDEZ</name>
+                                        
+                   <name type="authority-fnf">Teresa Leger Fernandez</name>
+                                        
+                   <name type="authority-lnf">Leger Fernandez, Teresa</name>
+                                    
+            </congMember>
+              <USCode title="5">
+                                        
+                   <chapter number="8" />
+                                    
+            </USCode>
+        </extension>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States Senate Joint Resolution 38 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">S.J. Res. 38</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>TITLE</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States Senate Joint Resolution 38 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">S.J. Res. 38</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>OTHER</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States House Joint Resolution 98 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">H.J. Res. 98</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>TITLE</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States House Joint Resolution 98 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">H.J. Res. 98</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>OTHER</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States House Resolution 178 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">H. Res. 178</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>OTHER</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States House Bill 788 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">H.R. 788</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>TITLE</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States House Bill 788 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">H.R. 788</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>OTHER</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States House Resolution 947 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">H. Res. 947</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>HEADERLINE</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States House Resolution 947 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">H. Res. 947</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>FIRSTPARAGRAPH</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States House Resolution 947 (118th Congress)</title>
+            </titleInfo>
+              <identifier type="Congressional Bill citation">H. Res. 947</identifier>
+              <extension>
+                   <congress>118</congress>
+                   <context>OTHER</context>
+            </extension>
+        </relatedItem>
+         <relatedItem type="isReferencedBy">
+              <titleInfo>
+                   <title>United States Code</title>
+                   <partNumber>Title 5 Chapter 8</partNumber>
+            </titleInfo>
+              <identifier type="USC citation">5 U.S.C. Chapter 8</identifier>
+        </relatedItem>
+    </relatedItem>
+    <relatedItem type="constituent" ID="id-CREC-2024-01-10-pt1-PgS77" xlink:href="https://www.govinfo.gov/metadata/granule/CREC-2024-01-10/CREC-2024-01-10-pt1-PgS77/mods.xml">
+         <titleInfo>
+              <title>CONFIRMATION</title>
+              <partName>Senate</partName>
+        </titleInfo>
+         <relatedItem type="otherFormat" xlink:href="https://www.govinfo.gov/content/pkg/CREC-2024-01-10/html/CREC-2024-01-10-pt1-PgS77.htm">
+              <identifier type="FDsys Unique ID">D09002ee1d87b26e2</identifier>
+        </relatedItem>
+         <relatedItem type="otherFormat" xlink:href="https://www.govinfo.gov/content/pkg/CREC-2024-01-10/pdf/CREC-2024-01-10-pt1-PgS77.pdf">
+              <identifier type="FDsys Unique ID">D09002ee1d87b279d</identifier>
+        </relatedItem>
+         <identifier type="congressional record citation">170 Cong. Rec. S77</identifier>
+         <identifier type="uri">https://www.govinfo.gov/app/details/CREC-2024-01-10/CREC-2024-01-10-pt1-PgS77</identifier>
+         <identifier type="former granule identifier">CR10JA24-190</identifier>
+         <location>
+              <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/CREC-2024-01-10/CREC-2024-01-10-pt1-PgS77</url>
+              <url access="raw object" displayLabel="PDF rendition">https://www.govinfo.gov/content/pkg/CREC-2024-01-10/pdf/CREC-2024-01-10-pt1-PgS77.pdf</url>
+              <url access="raw object" displayLabel="HTML rendition">https://www.govinfo.gov/content/pkg/CREC-2024-01-10/html/CREC-2024-01-10-pt1-PgS77.htm</url>
+        </location>
+         <physicalDescription>
+              <extent>1 p.</extent>
+        </physicalDescription>
+         <part type="article">
+              <extent unit="pages">
+                   <start>S77</start>
+                   <end>S77</end>
+            </extent>
+        </part>
+         <identifier type="preferred citation">170 Cong. Rec. S77</identifier>
+         <extension>
+              <searchTitle>CONFIRMATION; Congressional Record Vol. 170, No. 5</searchTitle>
+              <granuleClass>SENATE</granuleClass>
+              <accessId>CREC-2024-01-10-pt1-PgS77</accessId>
+              <subGranuleClass>SCONFIRMATIONS</subGranuleClass>
+              <pagePrefix>S</pagePrefix>
+              <bookNumber>1</bookNumber>
+              <chamber>SENATE</chamber>
+              <granuleDate>2024-01-10</granuleDate>
+        </extension>
+    </relatedItem>
+</mods>

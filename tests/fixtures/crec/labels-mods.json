@@ -1,0 +1,42 @@
+[
+  {
+    "granule_id": "CREC-2024-01-10-pt1-PgD21",
+    "package_id": "CREC-2024-01-10",
+    "granule_date": "2024-01-10",
+    "granule_class": "DAILYDIGEST",
+    "sub_class": "DDSCHAMBER",
+    "title": "Daily Digest/Highlights + Senate; Congressional Record Vol. 170, No. 5",
+    "citation": "170 Cong. Rec. D21",
+    "html_url": "https://www.govinfo.gov/content/pkg/CREC-2024-01-10/html/CREC-2024-01-10-pt1-PgD21.htm"
+  },
+  {
+    "granule_id": "CREC-2024-01-10-pt1-PgH20",
+    "package_id": "CREC-2024-01-10",
+    "granule_date": "2024-01-10",
+    "granule_class": "HOUSE",
+    "sub_class": "HONORING",
+    "title": "HONORING JOSE DE SOSA; Congressional Record Vol. 170, No. 5",
+    "citation": "170 Cong. Rec. H20",
+    "html_url": "https://www.govinfo.gov/content/pkg/CREC-2024-01-10/html/CREC-2024-01-10-pt1-PgH20.htm"
+  },
+  {
+    "granule_id": "CREC-2024-01-10-pt1-PgH25-3",
+    "package_id": "CREC-2024-01-10",
+    "granule_date": "2024-01-10",
+    "granule_class": "HOUSE",
+    "sub_class": "ALLOTHER",
+    "title": "PROVIDING FOR CONSIDERATION OF H.R. 788, STOP SETTLEMENT SLUSH FUNDS ACT OF 2023; PROVIDING FOR CONSIDERATION OF H.J. RES. 98, PROVIDING FOR CONGRESSIONAL DISAPPROVAL UNDER THE RULE SUBMITTED BY...; Congressional Record Vol. 170, No. 5",
+    "citation": "170 Cong. Rec. H25",
+    "html_url": "https://www.govinfo.gov/content/pkg/CREC-2024-01-10/html/CREC-2024-01-10-pt1-PgH25-3.htm"
+  },
+  {
+    "granule_id": "CREC-2024-01-10-pt1-PgS77",
+    "package_id": "CREC-2024-01-10",
+    "granule_date": "2024-01-10",
+    "granule_class": "SENATE",
+    "sub_class": "SCONFIRMATIONS",
+    "title": "CONFIRMATION; Congressional Record Vol. 170, No. 5",
+    "citation": "170 Cong. Rec. S77",
+    "html_url": "https://www.govinfo.gov/content/pkg/CREC-2024-01-10/html/CREC-2024-01-10-pt1-PgS77.htm"
+  }
+]

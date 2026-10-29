@@ -1,0 +1,94 @@
+{
+  "count": 4,
+  "total_pages": 2,
+  "next_page_url": "https://www.federalregister.gov/api/v1/documents?conditions%5Bpublication_date%5D%5Bgte%5D=2024-01-01&conditions%5Bpublication_date%5D%5Blte%5D=2024-03-31&fields%5B%5D=document_number&fields%5B%5D=title&fields%5B%5D=type&fields%5B%5D=abstract&fields%5B%5D=publication_date&fields%5B%5D=agencies&fields%5B%5D=agency_names&fields%5B%5D=docket_ids&fields%5B%5D=regulation_id_numbers&fields%5B%5D=cfr_references&fields%5B%5D=raw_text_url&fields%5B%5D=html_url&fields%5B%5D=action&fields%5B%5D=comments_close_on&fields%5B%5D=effective_on&fields%5B%5D=significant&fields%5B%5D=topics&format=json&page=2&per_page=20&search_after_cursor=WzE3MTE2NzA0MDAwMDAsIjIwMjQtMDY3NDUiXQ",
+  "results": [
+    {
+      "document_number": "2024-06765",
+      "title": "Foreign Endangered Species; Receipt of Permit Applications",
+      "type": "Notice",
+      "abstract": "We, the U.S. Fish and Wildlife Service, invite the public to comment on applications to conduct certain activities with foreign species that are listed as endangered under the Endangered Species Act (ESA). With some exceptions, the ESA prohibits activities with listed species unless Federal authorization is issued that allows such activities. The ESA also requires that we invite public comment before issuing permits for any activity otherwise prohibited by the ESA with respect to any endangered species.",
+      "publication_date": "2024-03-29",
+      "agencies": [
+        {
+          "raw_name": "DEPARTMENT OF THE INTERIOR",
+          "name": "Interior Department",
+          "id": 253,
+          "url": "https://www.federalregister.gov/agencies/interior-department",
+          "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
+          "parent_id": null,
+          "slug": "interior-department"
+        },
+        {
+          "raw_name": "Fish and Wildlife Service",
+          "name": "Fish and Wildlife Service",
+          "id": 197,
+          "url": "https://www.federalregister.gov/agencies/fish-and-wildlife-service",
+          "json_url": "https://www.federalregister.gov/api/v1/agencies/197",
+          "parent_id": 253,
+          "slug": "fish-and-wildlife-service"
+        }
+      ],
+      "agency_names": [
+        "Interior Department",
+        "Fish and Wildlife Service"
+      ],
+      "docket_ids": [
+        "Docket No. FWS-HQ-IA-2024-0048",
+        "FXIA16710900000-245-FF09A30000"
+      ],
+      "regulation_id_numbers": [],
+      "cfr_references": [],
+      "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2024/03/29/2024-06765.txt",
+      "html_url": "https://www.federalregister.gov/documents/2024/03/29/2024-06765/foreign-endangered-species-receipt-of-permit-applications",
+      "action": "Notice of receipt of permit applications; request for comments.",
+      "comments_close_on": "2024-04-29",
+      "effective_on": null,
+      "significant": null,
+      "topics": []
+    },
+    {
+      "document_number": "2024-06762",
+      "title": "Takes of Marine Mammals Incidental to Specified Activities; Taking Marine Mammals Incidental to Phase II of the Richmond-San Rafael Bridge Restoration Project in Richmond, California",
+      "type": "Notice",
+      "abstract": "In accordance with the regulations implementing the Marine Mammal Protection Act (MMPA), as amended, notification is hereby given that NMFS has issued a renewal incidental harassment authorization (IHA) to California Department of Transportation (Caltrans) to incidentally harass marine mammals incidental to Phase II of the Richmond-San Rafael Bridge Restoration Project in Richmond, California.",
+      "publication_date": "2024-03-29",
+      "agencies": [
+        {
+          "raw_name": "DEPARTMENT OF COMMERCE",
+          "name": "Commerce Department",
+          "id": 54,
+          "url": "https://www.federalregister.gov/agencies/commerce-department",
+          "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+          "parent_id": null,
+          "slug": "commerce-department"
+        },
+        {
+          "raw_name": "National Oceanic and Atmospheric Administration",
+          "name": "National Oceanic and Atmospheric Administration",
+          "id": 361,
+          "url": "https://www.federalregister.gov/agencies/national-oceanic-and-atmospheric-administration",
+          "json_url": "https://www.federalregister.gov/api/v1/agencies/361",
+          "parent_id": 54,
+          "slug": "national-oceanic-and-atmospheric-administration"
+        }
+      ],
+      "agency_names": [
+        "Commerce Department",
+        "National Oceanic and Atmospheric Administration"
+      ],
+      "docket_ids": [
+        "RTID 0648-XD826"
+      ],
+      "regulation_id_numbers": [],
+      "cfr_references": [],
+      "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2024/03/29/2024-06762.txt",
+      "html_url": "https://www.federalregister.gov/documents/2024/03/29/2024-06762/takes-of-marine-mammals-incidental-to-specified-activities-taking-marine-mammals-incidental-to-phase",
+      "action": "Notice; issuance of renewal incidental harassment authorization.",
+      "comments_close_on": null,
+      "effective_on": null,
+      "significant": null,
+      "topics": []
+    }
+  ]
+}

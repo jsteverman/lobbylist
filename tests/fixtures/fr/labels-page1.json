@@ -1,0 +1,79 @@
+{
+  "documents": [
+    {
+      "document_number": "2024-06765",
+      "type": "Notice",
+      "title": "Foreign Endangered Species; Receipt of Permit Applications",
+      "abstract": "We, the U.S. Fish and Wildlife Service, invite the public to comment on applications to conduct certain activities with foreign species that are listed as endangered under the Endangered Species Act (ESA). With some exceptions, the ESA prohibits activities with listed species unless Federal authorization is issued that allows such activities. The ESA also requires that we invite public comment before issuing permits for any activity otherwise prohibited by the ESA with respect to any endangered species.",
+      "publication_date": "2024-03-29",
+      "action": "Notice of receipt of permit applications; request for comments.",
+      "comments_close_on": "2024-04-29",
+      "effective_on": null,
+      "significant": null,
+      "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2024/03/29/2024-06765.txt",
+      "html_url": "https://www.federalregister.gov/documents/2024/03/29/2024-06765/foreign-endangered-species-receipt-of-permit-applications"
+    },
+    {
+      "document_number": "2024-06762",
+      "type": "Notice",
+      "title": "Takes of Marine Mammals Incidental to Specified Activities; Taking Marine Mammals Incidental to Phase II of the Richmond-San Rafael Bridge Restoration Project in Richmond, California",
+      "abstract": "In accordance with the regulations implementing the Marine Mammal Protection Act (MMPA), as amended, notification is hereby given that NMFS has issued a renewal incidental harassment authorization (IHA) to California Department of Transportation (Caltrans) to incidentally harass marine mammals incidental to Phase II of the Richmond-San Rafael Bridge Restoration Project in Richmond, California.",
+      "publication_date": "2024-03-29",
+      "action": "Notice; issuance of renewal incidental harassment authorization.",
+      "comments_close_on": null,
+      "effective_on": null,
+      "significant": null,
+      "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2024/03/29/2024-06762.txt",
+      "html_url": "https://www.federalregister.gov/documents/2024/03/29/2024-06762/takes-of-marine-mammals-incidental-to-specified-activities-taking-marine-mammals-incidental-to-phase"
+    }
+  ],
+  "document_agencies": [
+    {
+      "document_number": "2024-06765",
+      "agency_id": 253,
+      "name": "Interior Department",
+      "raw_name": "DEPARTMENT OF THE INTERIOR",
+      "slug": "interior-department",
+      "parent_id": null
+    },
+    {
+      "document_number": "2024-06765",
+      "agency_id": 197,
+      "name": "Fish and Wildlife Service",
+      "raw_name": "Fish and Wildlife Service",
+      "slug": "fish-and-wildlife-service",
+      "parent_id": 253
+    },
+    {
+      "document_number": "2024-06762",
+      "agency_id": 54,
+      "name": "Commerce Department",
+      "raw_name": "DEPARTMENT OF COMMERCE",
+      "slug": "commerce-department",
+      "parent_id": null
+    },
+    {
+      "document_number": "2024-06762",
+      "agency_id": 361,
+      "name": "National Oceanic and Atmospheric Administration",
+      "raw_name": "National Oceanic and Atmospheric Administration",
+      "slug": "national-oceanic-and-atmospheric-administration",
+      "parent_id": 54
+    }
+  ],
+  "document_dockets": [
+    {
+      "document_number": "2024-06765",
+      "docket_id": "Docket No. FWS-HQ-IA-2024-0048"
+    },
+    {
+      "document_number": "2024-06765",
+      "docket_id": "FXIA16710900000-245-FF09A30000"
+    },
+    {
+      "document_number": "2024-06762",
+      "docket_id": "RTID 0648-XD826"
+    }
+  ],
+  "document_rins": []
+}

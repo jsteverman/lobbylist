@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ q }} — LobbyList{% endblock %}
+{% block content %}
+{% if lobbyists %}<h2>Lobbyists</h2>
+{% for l in lobbyists %}<div class="card"><a href="/lobbyist/{{ l.lobbyist_id }}">{{ l.first_name }} {{ l.last_name }}</a></div>{% endfor %}{% endif %}
+
+{% if clients %}<h2>Clients</h2>
+{% for c in clients %}<div class="card"><a href="/client/{{ c.client_id }}">{{ c.client_name }}</a>
+  <span class="meta">{{ c.client_description or '' }}</span></div>{% endfor %}{% endif %}
+
+{% if activities %}<h2>Lobbying activities</h2>
+{% for a in activities %}<div class="card">
+  <a href="/activity/{{ a.activity_id }}">{{ a.issue_display }}</a>
+  <span class="meta">{{ a.registrant_name }} for {{ a.client_name }}</span>
+  <blockquote>{{ a.description[:300] }}</blockquote></div>{% endfor %}{% endif %}
+
+{% if documents %}<h2>Federal Register</h2>
+{% for d in documents %}<div class="card"><a href="/document/{{ d.document_number }}">{{ d.title }}</a>
+  <span class="meta">{{ d.type }}, {{ d.publication_date }}</span></div>{% endfor %}{% endif %}
+
+{% if granules %}<h2>Congressional Record</h2>
+{% for g in granules %}<div class="card"><a href="/granule/{{ g.granule_id }}">{{ g.title }}</a>
+  <span class="meta">{{ g.granule_class }}, {{ g.granule_date }}</span></div>{% endfor %}{% endif %}
+
+{% if q and not (activities or documents or granules or lobbyists or clients) %}<p>Nothing found for “{{ q }}”.</p>{% endif %}
+{% endblock %}
