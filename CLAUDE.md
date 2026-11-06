@@ -55,8 +55,9 @@ evaluation grid) and overrides anything here that conflicts.
 ## Running the app
 
 - `uv run uvicorn --factory lobbylist.serve.app:create_app --port 8741`
-  serves the read-only UI over `data/db/2024-q1.sqlite` (FTS indexes via
-  `scripts/build_fts_2024q1.py`, links via `scripts/assemble_links_2024q1.py`).
+  serves the read-only UI over `data/db/2021-2024.sqlite` (FTS indexes via
+  `scripts/build_fts.py`, links via `scripts/assemble_links.py`; both take
+  an optional db path).
 
 ## API etiquette
 

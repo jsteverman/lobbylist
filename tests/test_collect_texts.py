@@ -31,6 +31,28 @@ def test_skips_already_fetched_documents(tmp_path, httpx_mock):
     assert httpx_mock.get_requests() == []
 
 
+def test_retries_transient_failures_with_backoff(tmp_path, httpx_mock):
+    httpx_mock.add_response(url=URL_A, status_code=503)
+    httpx_mock.add_response(url=URL_A, text="recovered")
+    naps = []
+
+    written, errors = collect_texts([("2024-06765", URL_A)], tmp_path, delay_s=0, sleep=naps.append)
+
+    assert errors == []
+    assert (tmp_path / "2024-06765.txt").read_text() == "recovered"
+    assert 5.0 in naps  # backed off before the retry
+
+
+def test_gives_up_after_exhausting_retries(tmp_path, httpx_mock):
+    for _ in range(3):
+        httpx_mock.add_response(url=URL_A, status_code=503)
+
+    written, errors = collect_texts([("2024-06765", URL_A)], tmp_path, delay_s=0, sleep=lambda _: None)
+
+    assert errors == [("2024-06765", 503)]
+    assert not (tmp_path / "2024-06765.txt").exists()
+
+
 def test_records_errors_and_continues(tmp_path, httpx_mock):
     httpx_mock.add_response(url=URL_A, status_code=404)
     httpx_mock.add_response(url=URL_B, text=FIXTURE_BODY)

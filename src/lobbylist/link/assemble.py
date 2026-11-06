@@ -15,20 +15,45 @@ import numpy as np
 from lobbylist.link import gold
 from lobbylist.link.bills import activity_bill_map, granule_bill_map
 
-LINKER_VERSION = "linker-0.1.0"
+LINKER_VERSION = "linker-0.2.0"  # 0.2.0: congress-scoped bill joins, FR date windows
+
+# Temporal bounds (docs/design-notes.md): disclosures rarely concern an FR
+# document more than ~2 years prior or ~1 year ahead of the filing quarter.
+PERIOD_MONTHS = {
+    "first_quarter": (1, "03-31"),
+    "second_quarter": (4, "06-30"),
+    "third_quarter": (7, "09-30"),
+    "fourth_quarter": (10, "12-31"),
+}
+FR_YEARS_BACK, FR_YEARS_FORWARD = 2, 1
 
 
-def cited_bill_links(con: sqlite3.Connection) -> list[dict]:
-    granules_by_bill: dict[str, list[str]] = {}
-    for granule_id, bills in granule_bill_map(con).items():
-        for bill in bills:
-            granules_by_bill.setdefault(bill, []).append(granule_id)
-    links = []
-    for activity_id, bills in activity_bill_map(con).items():
-        for bill in sorted(bills):
-            for granule_id in sorted(granules_by_bill.get(bill, ())):
-                links.append(_cited(activity_id, "crec_granule", granule_id, f"cited-bill:{bill}"))
-    return links
+def fr_window(filing_year: int, filing_period: str) -> tuple[str, str]:
+    start_month, end = PERIOD_MONTHS[filing_period]
+    return (
+        f"{filing_year - FR_YEARS_BACK}-{start_month:02d}-01",
+        f"{filing_year + FR_YEARS_FORWARD}-{end}",
+    )
+
+
+def activity_bill_rows(con: sqlite3.Connection) -> list[dict]:
+    """One row per (activity, congress, bill) citation. Bill links are
+    stored as the two sides of the bipartite join (this + bill_granule_rows)
+    — never as the materialized cross product, which explodes on
+    mega-bills (an omnibus: ~10k citing activities x hundreds of granules)."""
+    return [
+        {"activity_id": activity_id, "congress": congress, "bill": bill}
+        for activity_id, bills in activity_bill_map(con).items()
+        for congress, bill in sorted(bills)
+    ]
+
+
+def bill_granule_rows(con: sqlite3.Connection) -> list[dict]:
+    return [
+        {"congress": congress, "bill": bill, "granule_id": granule_id}
+        for granule_id, bills in granule_bill_map(con).items()
+        for congress, bill in sorted(bills)
+    ]
 
 
 def cited_rin_links(con: sqlite3.Connection) -> list[dict]:

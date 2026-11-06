@@ -5,9 +5,10 @@
 <p class="meta">Congressional Record · {{ g.granule_class }} · {{ g.granule_date }} · {{ g.citation }} ·
  <a href="{{ g.html_url }}">govinfo.gov</a></p>
 
-{% if cited %}<h2>Lobbying on bills in this record <span class="tag">cited</span></h2>
+{% if cited %}<h2>Lobbying on bills in this record <span class="tag">cited</span>
+  <span class="meta">{{ cited_total }} activit{{ 'y' if cited_total == 1 else 'ies' }}{% if cited_total > 50 %}, first 50 shown{% endif %}</span></h2>
 {% for r in cited %}<div class="card cited"><a href="/activity/{{ r.activity_id }}">{{ r.issue_display }}</a>
-  <span class="meta">{{ r.registrant_name }} for <a href="/client/{{ r.client_id }}">{{ r.client_name }}</a> · {{ r.method }}</span>
+  <span class="meta">{{ r.registrant_name }} for <a href="/client/{{ r.client_id }}">{{ r.client_name }}</a> · cites {{ r.bill | upper }}</span>
   <blockquote>{{ r.description[:240] }}</blockquote></div>{% endfor %}{% endif %}
 
 {% if suggested %}<h2>Lobbying possibly related <span class="tag">suggested</span></h2>

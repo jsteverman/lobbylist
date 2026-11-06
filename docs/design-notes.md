@@ -198,6 +198,18 @@ must be time-scoped, not all-pairs:
 Not yet implemented — single-quarter slices are trivially within any
 window. Required before multi-quarter assembly.
 
+## Never materialize the citation cross product (2026-11)
+
+The first 4-year assembly stored cited-bill links as (activity, granule)
+pairs: 51M rows, 20GB db. Mega-bills are cross-product bombs — hr5376
+(117th) alone is cited by 17,740 activities and discussed in hundreds of
+granules. Fixed by storing the two sides of the bipartite join
+(`activity_bills` 749k rows, `bill_granules` 321k rows) and joining at
+query time; db back to 9.2GB, UI caps fan-out per bill/granule with true
+counts. The rule, now in assemble.py's docstring: citation links are
+stored as the join's two sides, never its product. (The links table keeps
+only RIN citations and ranked suggestions.)
+
 ## The client is the signal when the text is terse (Josh, 2026-10)
 
 Josh's observation, from the first judging-sheet entry: the activity said

@@ -2,6 +2,7 @@
   {
     "granule_id": "CREC-2024-01-10-pt1-PgD21",
     "package_id": "CREC-2024-01-10",
+    "congress": 118,
     "granule_date": "2024-01-10",
     "granule_class": "DAILYDIGEST",
     "sub_class": "DDSCHAMBER",
@@ -12,6 +13,7 @@
   {
     "granule_id": "CREC-2024-01-10-pt1-PgH20",
     "package_id": "CREC-2024-01-10",
+    "congress": 118,
     "granule_date": "2024-01-10",
     "granule_class": "HOUSE",
     "sub_class": "HONORING",
@@ -22,6 +24,7 @@
   {
     "granule_id": "CREC-2024-01-10-pt1-PgH25-3",
     "package_id": "CREC-2024-01-10",
+    "congress": 118,
     "granule_date": "2024-01-10",
     "granule_class": "HOUSE",
     "sub_class": "ALLOTHER",
@@ -32,6 +35,7 @@
   {
     "granule_id": "CREC-2024-01-10-pt1-PgS77",
     "package_id": "CREC-2024-01-10",
+    "congress": 118,
     "granule_date": "2024-01-10",
     "granule_class": "SENATE",
     "sub_class": "SCONFIRMATIONS",

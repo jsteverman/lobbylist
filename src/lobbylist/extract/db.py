@@ -17,6 +17,8 @@ TABLES = (
     "crec_granules",
     "crec_texts",
     "links",
+    "activity_bills",
+    "bill_granules",
 )
 
 SCHEMA = """
@@ -98,6 +100,7 @@ CREATE TABLE IF NOT EXISTS document_texts (
 CREATE TABLE IF NOT EXISTS crec_granules (
     granule_id TEXT PRIMARY KEY,
     package_id TEXT,
+    congress INTEGER,
     granule_date TEXT,
     granule_class TEXT,
     sub_class TEXT,
@@ -118,6 +121,21 @@ CREATE TABLE IF NOT EXISTS links (
     rank INTEGER,
     UNIQUE (activity_id, target_type, target_id, method)
 );
+CREATE INDEX IF NOT EXISTS idx_links_target ON links (target_type, target_id);
+CREATE TABLE IF NOT EXISTS activity_bills (
+    activity_id TEXT,
+    congress INTEGER,
+    bill TEXT,
+    UNIQUE (activity_id, congress, bill)
+);
+CREATE INDEX IF NOT EXISTS idx_activity_bills_bill ON activity_bills (congress, bill);
+CREATE TABLE IF NOT EXISTS bill_granules (
+    congress INTEGER,
+    bill TEXT,
+    granule_id TEXT,
+    UNIQUE (congress, bill, granule_id)
+);
+CREATE INDEX IF NOT EXISTS idx_bill_granules_granule ON bill_granules (granule_id);
 CREATE TABLE IF NOT EXISTS extract_runs (
     source TEXT,
     extractor_version TEXT,

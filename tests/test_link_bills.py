@@ -1,4 +1,12 @@
-from lobbylist.link.bills import cited_bills
+from lobbylist.link.bills import cited_bills, congress_for_year
+
+
+def test_congress_for_year():
+    assert congress_for_year(2021) == 117
+    assert congress_for_year(2022) == 117
+    assert congress_for_year(2023) == 118
+    assert congress_for_year(2024) == 118
+    assert congress_for_year(2009) == 111  # the original LobbyList's Congress
 
 
 def test_common_house_and_senate_forms():

@@ -14,6 +14,8 @@ import httpx
 from lobbylist.collect.pages import USER_AGENT
 
 POLITE_DELAY_S = 0.5  # no published rate limit; don't hammer
+RETRY_STATUSES = (429, 500, 502, 503)
+RETRY_DELAYS_S = (5.0, 20.0)  # observed: sustained fetching trips transient throttling
 
 
 def collect_texts(
@@ -33,14 +35,24 @@ def collect_texts(
                 continue
             if written or errors:
                 sleep(delay_s)
-            _fetch_one(client, document_number, url, path, written, errors)
+            _fetch_one(client, document_number, url, path, written, errors, sleep)
     return written, errors
 
 
-def _fetch_one(client, document_number, url, path, written, errors) -> None:
-    response = client.get(url)
+def _fetch_one(client, document_number, url, path, written, errors, sleep) -> None:
+    response = _get_with_retries(client, url, sleep)
     if response.status_code != 200:
         errors.append((document_number, response.status_code))
         return
     path.write_text(response.text)
     written.append(path)
+
+
+def _get_with_retries(client, url, sleep):
+    response = client.get(url)
+    for delay in RETRY_DELAYS_S:
+        if response.status_code not in RETRY_STATUSES:
+            break
+        sleep(delay)
+        response = client.get(url)
+    return response

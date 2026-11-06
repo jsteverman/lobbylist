@@ -15,9 +15,16 @@
 {% for d in cited_docs %}<div class="card cited"><a href="/document/{{ d.document_number }}">{{ d.title }}</a>
   <span class="meta">{{ d.type }}, {{ d.publication_date }} · {{ d.method }}</span></div>{% endfor %}{% endif %}
 
-{% if cited_granules %}<h2>Floor activity on cited bills <span class="tag">cited</span></h2>
-{% for g in cited_granules %}<div class="card cited"><a href="/granule/{{ g.granule_id }}">{{ g.title }}</a>
-  <span class="meta">{{ g.granule_class }}, {{ g.granule_date }} · {{ g.method }}</span></div>{% endfor %}{% endif %}
+{% if cited_bills %}<h2>Cited bills and their floor activity <span class="tag">cited</span></h2>
+{% for row in cited_bills %}
+  {% if loop.first or row.bill != loop.previtem.bill or row.congress != loop.previtem.congress %}
+  <p class="meta"><strong>{{ row.bill | upper }}</strong> ({{ row.congress }}th Congress)
+    {% if row.granule_count %}· in {{ row.granule_count }} Congressional Record item{{ 's' if row.granule_count != 1 }}{% if row.granule_count > 5 %}, first 5 shown{% endif %}
+    {% else %}· no floor activity in corpus{% endif %}</p>
+  {% endif %}
+  {% if row.granule_id %}<div class="card cited"><a href="/granule/{{ row.granule_id }}">{{ row.title }}</a>
+  <span class="meta">{{ row.granule_class }}, {{ row.granule_date }}</span></div>{% endif %}
+{% endfor %}{% endif %}
 
 {% if suggested_docs %}<h2>Possibly related rulemakings <span class="tag">suggested</span></h2>
 {% for d in suggested_docs %}<div class="card suggested"><a href="/document/{{ d.document_number }}">{{ d.title }}</a>

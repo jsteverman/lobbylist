@@ -14,7 +14,7 @@ from fastapi.templating import Jinja2Templates
 
 from lobbylist.index import fts
 
-DEFAULT_DB = Path(__file__).resolve().parents[3] / "data" / "db" / "2024-q1.sqlite"
+DEFAULT_DB = Path(__file__).resolve().parents[3] / "data" / "db" / "2021-2024.sqlite"
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 
 
@@ -71,8 +71,10 @@ def create_app(db_path: Path = DEFAULT_DB) -> FastAPI:
     def granule(request: Request, granule_id: str):
         with connect() as con:
             g = con.execute("SELECT * FROM crec_granules WHERE granule_id = ?", (granule_id,)).fetchone()
-            cited, suggested = _reverse_links(con, "crec_granule", granule_id)
-        return page(request, "granule.html", g=g, cited=cited, suggested=suggested)
+            _, suggested = _reverse_links(con, "crec_granule", granule_id)
+            cited, cited_total = _granule_cited(con, granule_id)
+        return page(request, "granule.html", g=g, cited=cited, cited_total=cited_total,
+                    suggested=suggested)
 
     @app.get("/lobbyist/{lobbyist_id}")
     def lobbyist(request: Request, lobbyist_id: int):
@@ -147,10 +149,18 @@ def _rows(con: sqlite3.Connection, sql: str, params=()) -> list[sqlite3.Row]:
 
 
 def _activity_links(con: sqlite3.Connection, activity_id: str) -> dict:
-    cited_granules = _rows(con, """
-        SELECT l.method, g.* FROM links l JOIN crec_granules g ON g.granule_id = l.target_id
-        WHERE l.activity_id = ? AND l.target_type = 'crec_granule' AND l.method LIKE 'cited-%'
-        ORDER BY l.method, g.granule_id""", (activity_id,))
+    # bills join through the bipartite tables; at most 5 granules shown per bill
+    cited_bills = _rows(con, """
+        SELECT * FROM (
+            SELECT ab.congress, ab.bill, g.granule_id, g.title, g.granule_class, g.granule_date,
+                   ROW_NUMBER() OVER (PARTITION BY ab.congress, ab.bill ORDER BY g.granule_date) AS rn,
+                   COUNT(g.granule_id) OVER (PARTITION BY ab.congress, ab.bill) AS granule_count
+            FROM activity_bills ab
+            LEFT JOIN bill_granules bg USING (congress, bill)
+            LEFT JOIN crec_granules g USING (granule_id)
+            WHERE ab.activity_id = ?
+        ) WHERE rn <= 5 OR granule_id IS NULL
+        ORDER BY congress, bill, rn""", (activity_id,))
     cited_docs = _rows(con, """
         SELECT l.method, d.* FROM links l JOIN documents d ON d.document_number = l.target_id
         WHERE l.activity_id = ? AND l.target_type = 'fr_doc' AND l.method LIKE 'cited-%'
@@ -163,8 +173,25 @@ def _activity_links(con: sqlite3.Connection, activity_id: str) -> dict:
         SELECT l.score, l.rank, g.* FROM links l JOIN crec_granules g ON g.granule_id = l.target_id
         WHERE l.activity_id = ? AND l.target_type = 'crec_granule' AND l.method LIKE 'suggested:%'
         ORDER BY l.rank""", (activity_id,))
-    return {"cited_granules": cited_granules, "cited_docs": cited_docs,
+    return {"cited_bills": cited_bills, "cited_docs": cited_docs,
             "suggested_docs": suggested_docs, "suggested_granules": suggested_granules}
+
+
+def _granule_cited(con: sqlite3.Connection, granule_id: str):
+    """Activities lobbying on this granule's bills — mega-bills can have
+    thousands, so return a capped sample plus the true total."""
+    base = """
+        FROM bill_granules bg JOIN activity_bills ab USING (congress, bill)
+        JOIN activities a ON a.activity_id = ab.activity_id
+        JOIN filings f USING (filing_uuid)
+        WHERE bg.granule_id = ?
+    """
+    total = con.execute(f"SELECT count(DISTINCT ab.activity_id) {base}", (granule_id,)).fetchone()[0]
+    sample = _rows(con, f"""
+        SELECT DISTINCT ab.congress, ab.bill, a.activity_id, a.issue_display, a.description,
+               f.registrant_name, f.client_id, f.client_name
+        {base} ORDER BY ab.bill, f.client_name LIMIT 50""", (granule_id,))
+    return sample, total
 
 
 def _reverse_links(con: sqlite3.Connection, target_type: str, target_id: str):

@@ -32,6 +32,8 @@ def test_round_trip_through_sqlite(tmp_path):
         "crec_granules": 0,
         "crec_texts": 0,
         "links": 0,
+        "activity_bills": 0,
+        "bill_granules": 0,
     }
 
 

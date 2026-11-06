@@ -106,7 +106,12 @@ def bm25_scores(
     Distinct from bm25_weights-under-cosine, which transplants only the
     weighting formula into the vector-space model."""
     documents = bm25_weights(doc_counts, df, n_docs, k1, b)
+    return np.asarray((bm25_query_side(query_counts, k3) @ documents.T).todense())
+
+
+def bm25_query_side(query_counts: sparse.csr_matrix, k3: float = 8.0) -> sparse.csr_matrix:
+    """Okapi query-side tf saturation; pairs with bm25_weights on the
+    document side when the document weighting is precomputed."""
     coo = query_counts.tocoo()
     data = coo.data * (k3 + 1) / (k3 + coo.data)
-    queries = sparse.csr_matrix((data, (coo.row, coo.col)), shape=query_counts.shape)
-    return np.asarray((queries @ documents.T).todense())
+    return sparse.csr_matrix((data, (coo.row, coo.col)), shape=query_counts.shape)
