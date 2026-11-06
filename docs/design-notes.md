@@ -198,6 +198,39 @@ must be time-scoped, not all-pairs:
 Not yet implemented — single-quarter slices are trivially within any
 window. Required before multi-quarter assembly.
 
+## 4-year grid results (2026-11, data/eval/crec-grid-2021-2024.json)
+
+20,000 sampled gold activities (seed recorded), candidates congress-scoped
+(~55k granules per Congress). Gold sets are dense (median 52 granules per
+activity, p95 1,136 — mega-bills), so recall@k is meaningless and
+success@k is the headline:
+
+| ranker (masked) | succ@1 | succ@10 | succ@100 | MRR |
+|---|---|---|---|---|
+| tfidf-cosine (2009) | .15 | .42 | .68 | .24 |
+| bm25-weighted-cosine | .24 | **.54** | .75 | .34 |
+| bm25 | **.24** | .53 | **.76** | **.34** |
+| dense (bge-small) | .24 | .49 | .67 | .32 |
+| bm25 unmasked (leak ref) | .42 | .68 | .87 | .51 |
+
+Findings:
+
+1. **Cross-scale score improvements are mostly gold-density artifact.**
+   Everything scores higher than the single-quarter grid despite 8×
+   more candidates, because denser gold makes success@k easier (median
+   52 gold granules vs 8). Compare rankers within a scale, not scores
+   across scales.
+2. **bm25-weighted-cosine ties bm25 proper at this scale** (within
+   noise), and dense closes most of its gap with lexical (succ@1 ties at
+   .24). The 2009 raw-tf cosine stays clearly last. Engine choice among
+   the modern three matters less than corpus/field/scoping choices.
+3. **The citation leak grows with scale**: unmasked bm25 gains +17pp
+   succ@1 over masked (vs +5pp at single-quarter) — more granules repeat
+   each bill token. Confirms the architecture: the exact citation join is
+   the primary linker and gets more valuable as the corpus grows; ranked
+   suggestion quality (masked numbers) is what the other ~73% of
+   activities get.
+
 ## Never materialize the citation cross product (2026-11)
 
 The first 4-year assembly stored cited-bill links as (activity, granule)
