@@ -208,10 +208,20 @@ success@k is the headline:
 | ranker (masked) | succ@1 | succ@10 | succ@100 | MRR |
 |---|---|---|---|---|
 | tfidf-cosine (2009) | .15 | .42 | .68 | .24 |
-| bm25-weighted-cosine | .24 | **.54** | .75 | .34 |
-| bm25 | **.24** | .53 | **.76** | **.34** |
-| dense (bge-small) | .24 | .49 | .67 | .32 |
+| bm25-weighted-cosine | .24 | .54 | .75 | .34 |
+| bm25 | .24 | .53 | .76 | .34 |
+| dense (bge-small, flat) | .24 | .49 | .67 | .32 |
+| **dense chunked (0.2.0)** | **.26** | **.57** | **.79** | **.36** |
 | bm25 unmasked (leak ref) | .42 | .68 | .87 | .51 |
+
+Chunked dense (added 2026-11): both sides split into ~200-word windows
+with 40-word overlap (granules → 700k chunks), document scored by its
+best (query chunk, doc chunk) pair. Beats every masked lexical ranker on
+every metric — the first time dense leads. Confirms the diagnosis that
+flat dense was handicapped by 512-token truncation + topic-soup
+averaging, not by the model. Cost: ~6× more vectors, ~2h one-time
+embedding on the laptop (cached). Suggestion-tier candidates should move
+to chunked dense (or chunked-dense + bm25 fusion) when next assembled.
 
 Findings:
 

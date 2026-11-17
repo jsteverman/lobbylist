@@ -9,8 +9,12 @@ mirroring the lexical module.
 
 import numpy as np
 
-DENSE_VERSION = "dense-0.1.0"
+DENSE_VERSION = "dense-0.2.0"  # 0.2.0: chunked embeddings (passage retrieval)
 DEFAULT_MODEL = "BAAI/bge-small-en-v1.5"
+
+# ~200 words ≈ 260 model tokens, comfortably inside the 512-token window
+CHUNK_WORDS = 200
+CHUNK_OVERLAP = 40
 
 QUERY_PREFIXES = {
     "BAAI/bge-small-en-v1.5": "Represent this sentence for searching relevant passages: ",
@@ -37,6 +41,43 @@ class SentenceTransformerEmbedder:
             show_progress_bar=True,
         )
         return np.asarray(vectors, dtype=np.float32)
+
+
+def chunk_text(
+    text: str | None, max_words: int = CHUNK_WORDS, overlap: int = CHUNK_OVERLAP
+) -> list[str]:
+    """Overlapping word-window chunks; short texts are a single chunk.
+    Classic passage retrieval: a long document becomes several windows so
+    no part is lost to the model's input limit or averaged into topic soup."""
+    words = (text or "").split()
+    if len(words) <= max_words:
+        return [" ".join(words)]
+    step = max_words - overlap
+    return [" ".join(words[i : i + max_words]) for i in range(0, len(words) - overlap, step)]
+
+
+def chunk_corpus(
+    texts: list[str], max_words: int = CHUNK_WORDS, overlap: int = CHUNK_OVERLAP
+) -> tuple[list[str], np.ndarray]:
+    """All chunks in corpus order plus an owners array (chunk -> text index)."""
+    chunks: list[str] = []
+    owners: list[int] = []
+    for index, text in enumerate(texts):
+        pieces = chunk_text(text, max_words, overlap)
+        chunks.extend(pieces)
+        owners.extend([index] * len(pieces))
+    return chunks, np.array(owners)
+
+
+def chunked_cosine_scores(
+    query_vectors: np.ndarray, doc_chunk_vectors: np.ndarray, doc_starts: np.ndarray
+) -> np.ndarray:
+    """(n_query_rows × n_docs): cosine against every document chunk, each
+    document scored by its best chunk. doc_starts marks where each
+    document's chunk rows begin (chunks contiguous per document).
+    Query-side max-pooling (for chunked queries) is the caller's reduce."""
+    scores = _normalized(query_vectors) @ _normalized(doc_chunk_vectors).T
+    return np.maximum.reduceat(scores, doc_starts, axis=1)
 
 
 def cosine_scores(queries: np.ndarray, documents: np.ndarray) -> np.ndarray:
