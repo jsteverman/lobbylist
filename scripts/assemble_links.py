@@ -1,15 +1,18 @@
-"""Assemble the links table: citation joins + temporally-windowed BM25
+"""Assemble the links table: citation joins + temporally-windowed fused
 suggestions.
 
 Usage: uv run python scripts/assemble_links.py [db_path]
 
-Citation joins are congress-scoped (bills) and exact (RINs). Suggestions
-are top-10 bm25-fulltext per activity, real unmasked text, bounded per
-docs/design-notes.md: FR candidates within the activity's filing-quarter
-window (-2y..+1y); CREC candidates within the activity's Congress.
-Rebuilds the links table from scratch each run.
+Citations: congress-scoped bipartite bill tables + exact RIN links.
+Suggestions: top-10 per activity by RRF fusion of bm25-fulltext and
+chunked-dense cosine (the two best rankers per docs/design-notes.md),
+real unmasked text, bounded to the filing-quarter FR window (-2y..+1y)
+and the activity's Congress for CREC. Requires the chunk-embedding
+caches from scripts/embed_chunked_4y.py and eval_dense_chunked_4y.py.
+Rebuilds links/activity_bills/bill_granules from scratch each run.
 """
 
+import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,20 +22,25 @@ import numpy as np
 from lobbylist.extract import db
 from lobbylist.link import lexical
 from lobbylist.link.assemble import (
-    LINKER_VERSION,
     activity_bill_rows,
     bill_granule_rows,
     cited_rin_links,
     fr_window,
-    suggestion_rows,
 )
 from lobbylist.link.bills import congress_for_year
+from lobbylist.link.dense import DEFAULT_MODEL
+from lobbylist.link.fuse import rrf_top
+
+LINKER_VERSION = "linker-0.3.0"  # 0.3.0: RRF(bm25, chunked-dense) suggestions
+METHOD = "suggested:rrf-bm25-densechunk"
+SLUG = DEFAULT_MODEL.replace("/", "__")
+DEPTH = 10
+QUERY_BATCH = 128
 
 ROOT = Path(__file__).resolve().parent.parent
-CHUNK = 512
-DEPTH = 10
-
 db_path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "db" / "2021-2024.sqlite"
+EMB = ROOT / "data" / "embeddings" / "2021-2024"
+
 con = db.connect(db_path)
 for table in ("links", "activity_bills", "bill_granules"):
     con.execute(f"DELETE FROM {table}")
@@ -45,7 +53,7 @@ db.insert_tables(con, {"bill_granules": bg_rows})
 rin_links = cited_rin_links(con)
 db.insert_tables(con, {"links": rin_links})
 con.commit()
-print(f"cited: {len(ab_rows):,} activity-bill rows, {len(bg_rows):,} bill-granule rows,"
+print(f"cited: {len(ab_rows):,} activity-bill, {len(bg_rows):,} bill-granule,"
       f" {len(rin_links):,} RIN links", flush=True)
 
 activity_rows = con.execute(
@@ -62,12 +70,25 @@ crec_rows = con.execute(
     " FROM crec_granules g LEFT JOIN crec_texts t USING (granule_id) ORDER BY 1"
 ).fetchall()
 
-print("tokenizing...", flush=True)
+
+def load_chunks(name: str, expected: int):
+    vectors = np.load(EMB / f"{name}-chunks-{SLUG}.npy")
+    owners = np.load(EMB / f"{name}-chunks-{SLUG}.owners.npy")
+    assert owners.max() + 1 == expected, f"{name} chunk cache does not match corpus"
+    return vectors, owners
+
+
+activity_vectors, activity_owners = load_chunks("activities", len(activity_rows))
+fr_vectors, fr_owners = load_chunks("fr", len(fr_rows))
+crec_vectors, crec_owners = load_chunks("crec", len(crec_rows))
+ids_path = EMB / f"activities-chunks-{SLUG}.ids.json"
+assert json.loads(ids_path.read_text()) == [r[0] for r in activity_rows], "activity order drift"
+query_rows_by_owner = [np.where(activity_owners == i)[0] for i in range(len(activity_rows))]
+
+print("tokenizing for bm25...", flush=True)
 activity_tokens = [lexical.tokenize(r[1]) for r in activity_rows]
 fr_tokens = [lexical.tokenize(r[2]) for r in fr_rows]
 crec_tokens = [lexical.tokenize(r[2]) for r in crec_rows]
-
-print("building matrices...", flush=True)
 vocabulary = lexical.build_vocabulary([activity_tokens, fr_tokens, crec_tokens])
 queries = lexical.count_matrix(activity_tokens, vocabulary)
 fr_counts = lexical.count_matrix(fr_tokens, vocabulary)
@@ -87,29 +108,63 @@ cohorts: dict[tuple[int, str], list[int]] = {}
 for i, (_, _, year, period) in enumerate(activity_rows):
     cohorts.setdefault((year, period), []).append(i)
 
+
+def candidate_chunks(cand: np.ndarray, vectors: np.ndarray, owners: np.ndarray):
+    mask = np.isin(owners, cand)
+    cand_owners = owners[mask]
+    starts = np.concatenate(([0], np.where(np.diff(cand_owners) != 0)[0] + 1))
+    return vectors[mask], starts
+
+
+def suggest(cohort_indices, target_counts, dfreq, n_docs, target_chunk_vectors, target_starts,
+            target_ids, target_type):
+    target_weights = lexical.bm25_weights(target_counts, dfreq, n_docs)
+    rows_out = []
+    for batch_start in range(0, len(cohort_indices), QUERY_BATCH):
+        batch = cohort_indices[batch_start : batch_start + QUERY_BATCH]
+        bm25 = np.asarray((lexical.bm25_query_side(queries[batch]) @ target_weights.T).todense())
+        blocks = [query_rows_by_owner[i] for i in batch]
+        chunk_rows = np.concatenate(blocks)
+        per_chunk = activity_vectors[chunk_rows] @ target_chunk_vectors.T
+        per_doc = np.maximum.reduceat(per_chunk, target_starts, axis=1)
+        dense = np.empty((len(batch), per_doc.shape[1]), dtype=np.float32)
+        offset = 0
+        for row, block in enumerate(blocks):
+            dense[row] = per_doc[offset : offset + len(block)].max(axis=0)
+            offset += len(block)
+        tops, fused = rrf_top([bm25, dense], depth=DEPTH)
+        for row, i in enumerate(batch):
+            rows_out.extend(
+                {
+                    "activity_id": activity_rows[i][0],
+                    "target_type": target_type,
+                    "target_id": target_ids[j],
+                    "method": METHOD,
+                    "score": float(s),
+                    "rank": rank,
+                }
+                for rank, (j, s) in enumerate(zip(tops[row], fused[row]), start=1)
+            )
+    return rows_out
+
+
 for (year, period), indices in sorted(cohorts.items()):
     start, end = fr_window(year, period)
     fr_cand = np.where((fr_dates >= start) & (fr_dates <= end))[0]
     crec_cand = np.where(crec_congresses == congress_for_year(year))[0]
-    targets = {
-        "fr_doc": (fr_ids[fr_cand], lexical.bm25_weights(fr_counts[fr_cand], df_fr, n_fr)),
-        "crec_granule": (crec_ids[crec_cand], lexical.bm25_weights(crec_counts[crec_cand], df_crec, n_crec)),
-    }
+    fr_chunk_vectors, fr_starts = candidate_chunks(fr_cand, fr_vectors, fr_owners)
+    crec_chunk_vectors, crec_starts = candidate_chunks(crec_cand, crec_vectors, crec_owners)
     total = 0
-    for target_type, (target_ids, target_weights) in targets.items():
-        for chunk_start in range(0, len(indices), CHUNK):
-            rows_idx = indices[chunk_start : chunk_start + CHUNK]
-            query_side = lexical.bm25_query_side(queries[rows_idx])
-            scores = np.asarray((query_side @ target_weights.T).todense())
-            suggestions = suggestion_rows(
-                [activity_rows[i][0] for i in rows_idx], list(target_ids), scores,
-                target_type, "bm25-fulltext", DEPTH,
-            )
-            db.insert_tables(con, {"links": suggestions})
-            total += len(suggestions)
+    for target_type, args in (
+        ("fr_doc", (fr_counts[fr_cand], df_fr, n_fr, fr_chunk_vectors, fr_starts, fr_ids[fr_cand])),
+        ("crec_granule", (crec_counts[crec_cand], df_crec, n_crec, crec_chunk_vectors, crec_starts,
+                          crec_ids[crec_cand])),
+    ):
+        suggestions = suggest(indices, *args, target_type)
+        db.insert_tables(con, {"links": suggestions})
+        total += len(suggestions)
     con.commit()
-    print(f"{year} {period}: {len(indices):,} activities, {len(fr_cand):,} FR / {len(crec_cand):,} CREC"
-          f" candidates, {total:,} suggestions", flush=True)
+    print(f"{year} {period}: {len(indices):,} activities, {total:,} fused suggestions", flush=True)
 
 db.record_run(con, "links", LINKER_VERSION, 0, datetime.now(timezone.utc).isoformat())
 con.commit()
