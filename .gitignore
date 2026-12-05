@@ -17,3 +17,7 @@ lda_key.txt
 # Editor swap/backup files
 *.swp
 *~
+
+# Terraform local state/providers
+.terraform/
+*.tfstate*
