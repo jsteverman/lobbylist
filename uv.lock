@@ -350,10 +350,14 @@ dependencies = [
     { name = "fastapi" },
     { name = "httpx" },
     { name = "jinja2" },
+    { name = "uvicorn" },
+]
+
+[package.optional-dependencies]
+pipeline = [
     { name = "numpy" },
     { name = "scipy" },
     { name = "sentence-transformers" },
-    { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
@@ -367,11 +371,12 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.162.0" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "jinja2", specifier = ">=3.1.6" },
-    { name = "numpy", specifier = ">=2.5.4" },
-    { name = "scipy", specifier = ">=1.18.1" },
-    { name = "sentence-transformers", specifier = ">=6.2.0" },
+    { name = "numpy", marker = "extra == 'pipeline'", specifier = ">=2.5.4" },
+    { name = "scipy", marker = "extra == 'pipeline'", specifier = ">=1.18.1" },
+    { name = "sentence-transformers", marker = "extra == 'pipeline'", specifier = ">=6.2.0" },
     { name = "uvicorn", specifier = ">=0.54.0" },
 ]
+provides-extras = ["pipeline"]
 
 [package.metadata.requires-dev]
 dev = [

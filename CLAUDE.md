@@ -52,6 +52,12 @@ evaluation grid) and overrides anything here that conflicts.
   linkers); bump on method change.
 - Split `git add` from `git commit`; commit only when asked.
 
+## Environment
+
+- Dev installs need the ML extras: `uv sync --extra pipeline`
+  (sentence-transformers/scipy/numpy). A plain `uv sync` is the lean
+  server install — the serve layer imports none of them.
+
 ## Running the app
 
 - `uv run uvicorn --factory lobbylist.serve.app:create_app --port 8741`

@@ -1,10 +1,13 @@
-"""Embed the chunked 4-year corpus for the fused suggestions tier.
+"""Embed the chunked corpus for the fused suggestions tier.
 
 Produces per-source chunk caches under data/embeddings/2021-2024/:
 vectors (.npy), chunk owners (.owners.npy), and owner ids (.ids.json).
 Activities embed verbatim (unmasked — production queries), query-side.
-CREC chunks are already cached by eval_dense_chunked_4y.py; this fills
-activities and FR. Skips any cache that exists, so it resumes cheaply.
+
+A cache is reused only while its text count matches the corpus; when a
+new quarter lands, the grown source re-embeds from scratch (hours, but
+it's a quarterly job — incremental embedding isn't worth the
+bookkeeping yet).
 """
 
 import json
@@ -32,19 +35,25 @@ SOURCES = {
         " LEFT JOIN document_texts t USING (document_number) ORDER BY 1",
         "document",
     ),
+    "crec": (
+        "SELECT g.granule_id, coalesce(g.title, '') || ' ' || coalesce(t.full_text, '')"
+        " FROM crec_granules g LEFT JOIN crec_texts t USING (granule_id) ORDER BY 1",
+        "document",
+    ),
 }
 
 embedder = SentenceTransformerEmbedder()
 for name, (sql, kind) in SOURCES.items():
     vec_path = EMB / f"{name}-chunks-{SLUG}.npy"
-    if vec_path.exists():
-        print(f"{name}: cached, skipping", flush=True)
-        continue
+    owners_path = EMB / f"{name}-chunks-{SLUG}.owners.npy"
     rows = con.execute(sql).fetchall()
+    if vec_path.exists() and int(np.load(owners_path).max()) + 1 == len(rows):
+        print(f"{name}: cache current ({len(rows):,} texts), skipping", flush=True)
+        continue
     chunks, owners = chunk_corpus([r[1] for r in rows])
     print(f"{name}: {len(chunks):,} chunks from {len(rows):,} texts", flush=True)
     vectors = embedder.embed(chunks, kind=kind)
     np.save(vec_path, vectors)
-    np.save(EMB / f"{name}-chunks-{SLUG}.owners.npy", owners)
+    np.save(owners_path, owners)
     (EMB / f"{name}-chunks-{SLUG}.ids.json").write_text(json.dumps([r[0] for r in rows]))
     print(f"{name}: {vectors.shape} saved", flush=True)

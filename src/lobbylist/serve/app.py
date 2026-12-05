@@ -6,6 +6,7 @@ Record debates via the links table. Cited links are facts (explicit
 citations); suggested links are scored leads.
 """
 
+import os
 import sqlite3
 from pathlib import Path
 
@@ -18,11 +19,13 @@ DEFAULT_DB = Path(__file__).resolve().parents[3] / "data" / "db" / "2021-2024.sq
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 
 
-def create_app(db_path: Path = DEFAULT_DB) -> FastAPI:
+def create_app(db_path: Path | None = None) -> FastAPI:
+    if db_path is None:
+        db_path = Path(os.environ.get("LOBBYLIST_DB", DEFAULT_DB))
     app = FastAPI(title="LobbyList")
 
     def connect() -> sqlite3.Connection:
-        con = sqlite3.connect(db_path)
+        con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
         con.row_factory = sqlite3.Row
         return con
 

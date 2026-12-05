@@ -27,6 +27,16 @@ def test_home_shows_corpus_stats(client):
     assert "LobbyList" in body and "activities" in body
 
 
+def test_db_path_env_var_overrides_default(fixture_db, tmp_path, monkeypatch):
+    monkeypatch.setenv("LOBBYLIST_DB", str(tmp_path / "fixture.sqlite"))
+    fts.build(fixture_db)
+    fixture_db.commit()
+
+    body = TestClient(create_app()).get("/").text
+
+    assert "LobbyList" in body
+
+
 def test_search_finds_activities_and_names(client):
     body = client.get("/search", params={"q": "emergency disaster preparedness"}).text
     assert "E-COM 9-1-1 DISPATCH CENTER" in body

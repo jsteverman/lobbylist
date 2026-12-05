@@ -11,10 +11,16 @@ dependencies = [
     "fastapi>=0.162.0",
     "httpx>=0.28.1",
     "jinja2>=3.1.6",
+    "uvicorn>=0.54.0",
+]
+
+# the serve layer needs none of these; a plain `uv sync` yields a lean
+# server install, `uv sync --extra pipeline` the full dev/build setup
+[project.optional-dependencies]
+pipeline = [
     "numpy>=2.5.4",
     "scipy>=1.18.1",
     "sentence-transformers>=6.2.0",
-    "uvicorn>=0.54.0",
 ]
 
 [project.scripts]

@@ -1,0 +1,20 @@
+# /etc/systemd/system/lobbylist.service
+[Unit]
+Description=LobbyList (read-only search UI)
+After=network.target
+
+[Service]
+User=lobbylist
+WorkingDirectory=/opt/lobbylist
+Environment=LOBBYLIST_DB=/var/lib/lobbylist/db.sqlite
+ExecStart=/opt/lobbylist/.venv/bin/uvicorn --factory lobbylist.serve.app:create_app --host 127.0.0.1 --port 8741
+Restart=on-failure
+# the app only ever opens the db read-only; belt and suspenders:
+ProtectSystem=strict
+ReadOnlyPaths=/var/lib/lobbylist
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

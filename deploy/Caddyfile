@@ -1,0 +1,8 @@
+# /etc/caddy/Caddyfile — replace the site address with your domain.
+# Caddy obtains and renews TLS certificates automatically once DNS
+# points here and Lightsail's firewall allows 80 + 443.
+
+lobbylist.example.com {
+	reverse_proxy 127.0.0.1:8741
+	encode gzip
+}
