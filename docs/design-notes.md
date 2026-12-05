@@ -211,8 +211,15 @@ success@k is the headline:
 | bm25-weighted-cosine | .24 | .54 | .75 | .34 |
 | bm25 | .24 | .53 | .76 | .34 |
 | dense (bge-small, flat) | .24 | .49 | .67 | .32 |
-| **dense chunked (0.2.0)** | **.26** | **.57** | **.79** | **.36** |
+| dense chunked (0.2.0) | .26 | .57 | .79 | .36 |
+| **rrf(bm25, dense chunked)** | **.29** | **.59** | **.79** | **.39** |
 | bm25 unmasked (leak ref) | .42 | .68 | .87 | .51 |
+
+RRF fusion (added 2026-12, the shipped production tier): beats both of
+its components on succ@1/succ@10/MRR, ties the succ@100 ceiling.
+Agreement between lexical and semantic rankers is worth ~3pp over the
+best single ranker — the fusion choice for linker 0.3.0 is vindicated by
+measurement, not just component strength.
 
 Chunked dense (added 2026-11): both sides split into ~200-word windows
 with 40-word overlap (granules → 700k chunks), document scored by its
