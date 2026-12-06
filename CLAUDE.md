@@ -65,6 +65,25 @@ evaluation grid) and overrides anything here that conflicts.
   `scripts/build_fts.py`, links via `scripts/assemble_links.py`; both take
   an optional db path).
 
+## Production: lobbylist.org (deployed 2026-12)
+
+Served from the bsmt1 home server through the existing Cloudflare Tunnel
+(`gridl`, locally-managed config.yml style), NOT the EC2/Caddy path the
+rest of deploy/ describes (AWS account verification stalled; Terraform
+remnants may still exist — destroy when convenient):
+
+- bsmt1: `~/lobbylist` checkout, lean `uv sync --no-dev`, user systemd
+  unit `lobbylist.service` (lingering enabled) on 127.0.0.1:8741,
+  `LOBBYLIST_DB=~/lobbylist-data/db.sqlite`.
+- Tunnel ingress in `~/.cloudflared/config.yml`: lobbylist.org → :8741,
+  ahead of the 404 fallback; gridl.com rule untouched. Apex DNS is a
+  manual proxied CNAME to `<tunnel-id>.cfargotunnel.com` in the
+  lobbylist.org zone — the tunnel cert is scoped to gridl.com only, so
+  `cloudflared tunnel route dns` CANNOT write lobbylist.org records
+  (it silently creates `lobbylist.org.gridl.com` junk instead).
+- DB updates: rsync the new file to `~/lobbylist-data/db.sqlite.new`,
+  mv over, `systemctl --user restart lobbylist`.
+
 ## API etiquette
 
 - LDA API: anonymous requests are rate-limited (15/min); a registered
